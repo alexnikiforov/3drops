@@ -3,86 +3,151 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>3drops · Hero prototype A · Live schematic</title>
+<title>3drops · Hero prototype A v2</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="hero.css">
 </head>
 <body>
-<div class="frame">
-  <header class="bar">
+<header class="bar">
+  <div class="wrap bar-in">
     <a class="brand" href="#"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>3drops</a>
-    <nav class="nav mono" aria-label="Primary">
-      <a href="#">Sprints</a><a href="#">Work</a><a href="#">Principals</a><a href="#">FAQ</a>
+    <nav class="nav" aria-label="Primary">
+      <a href="#sprints">Sprints</a><a href="#work">Work</a><a href="#principals">Principals</a><a href="#faq">FAQ</a>
     </nav>
-    <a class="btn btn-sm" href="#">Book a Fit Call</a>
-  </header>
+    <a class="btn btn-primary btn-sm" href="#book">Book a Fit Call</a>
+  </div>
+</header>
 
-  <main>
-    <section class="hero" aria-labelledby="h1">
+<main>
+  <!-- ================= HERO ================= -->
+  <section class="hero" aria-labelledby="h1">
+    <div class="wrap hero-grid">
       <div class="hero-copy">
-        <p class="eyebrow mono"><span class="tick" aria-hidden="true"></span>Principal-led product &amp; engineering · Regulated B2B</p>
-        <h1 id="h1">Ship the first production slice of a regulated workflow in six weeks.</h1>
-        <div class="hero-sub">
-          <p>A product director and a principal architect. We scope it, build it and stay accountable: human review where it matters, an audit trail on every step, your keys, your code.</p>
-          <div class="actions">
-            <a class="btn" href="#">Book a 25-min Fit Call <span aria-hidden="true">→</span></a>
-            <a class="btn btn-ghost" href="#">Blueprint Sprint · <span class="mono">$6,500</span></a>
-          </div>
+        <p class="eyebrow"><span class="tick" aria-hidden="true"></span>Product leadership &amp; principal engineering for regulated B2B</p>
+        <h1 id="h1">Ship AI-enabled workflows and modernize legacy systems. First release in 6&nbsp;weeks.</h1>
+        <p class="lede">For FinTech, lending and other regulated teams that need it live, compliant and owned in-house, not another prototype that stalls at the security review.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="#book">Book a 25-min Fit Call <span aria-hidden="true">→</span></a>
+          <a class="link-down" href="#sprints">See sprint scope &amp; pricing <span aria-hidden="true">↓</span></a>
         </div>
+        <p class="led-by">
+          <span class="avatars" aria-hidden="true"><span class="av">ON</span><span class="av">AZ</span></span>
+          <span>Led directly by <b>Oleksandr Nikiforov</b> (Product Director) &amp; <b>Andriy Zherdiy</b> (Principal Architect). No juniors, no account managers.</span>
+        </p>
       </div>
 
-      <figure class="schematic" id="schematic" data-state="legacy" aria-labelledby="sch-cap">
-        <div class="sch-head mono">
-          <span class="sch-id">FIG.01 · SME loan application</span>
-          <div class="toggle" role="group" aria-label="Architecture state">
-            <button type="button" data-set="legacy" aria-pressed="true">Legacy<span class="long"> / Unscoped AI</span></button>
-            <button type="button" data-set="production" aria-pressed="false">Production<span class="long"> architecture</span></button>
+      <aside class="duo" id="principals" aria-label="Who does the work">
+        <p class="duo-label label">Who you work with</p>
+        <article class="person">
+          <div class="photo" aria-hidden="true"><span>ON</span></div>
+          <div>
+            <h2>Oleksandr Nikiforov</h2>
+            <p class="role">Product Director</p>
+            <p class="bio">Ex-Senior Partner at an Australian SME lender. Led its broker portal and credit products from zero to a national rollout.</p>
           </div>
-        </div>
+        </article>
+        <article class="person">
+          <div class="photo" aria-hidden="true"><span>AZ</span></div>
+          <div>
+            <h2>Andriy Zherdiy</h2>
+            <p class="role">Principal Architect</p>
+            <p class="bio">15+ years in banking systems. Built core and internet banking from scratch; led legacy-to-cloud migrations.</p>
+          </div>
+        </article>
+      </aside>
+    </div>
+  </section>
 
-        <div class="sch-canvas">
-          <svg id="svg" role="img" aria-labelledby="sch-cap" preserveAspectRatio="xMidYMid meet">
-            <defs>
-              <pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse">
-                <path d="M20 0H0V20" fill="none" class="grid-line"/>
-              </pattern>
-            </defs>
-            <rect class="grid-bg" width="100%" height="100%" fill="url(#grid)"/>
-            <g id="bus"></g>
-            <g id="edges"></g>
-            <g id="tokens"></g>
-            <g id="nodes"></g>
-          </svg>
-          <div class="crosshair" aria-hidden="true"><span class="ch-x"></span><span class="ch-y"></span><b class="ch-read mono"></b></div>
-          <span class="corner tl" aria-hidden="true"></span><span class="corner tr" aria-hidden="true"></span>
-          <span class="corner bl" aria-hidden="true"></span><span class="corner br" aria-hidden="true"></span>
-        </div>
-
-        <div class="sch-foot">
-          <dl class="spec mono" aria-live="polite">
-            <div><dt>Audit coverage</dt><dd data-k="audit"></dd></div>
-            <div><dt>Human checkpoint</dt><dd data-k="hitl"></dd></div>
-            <div><dt>Model keys</dt><dd data-k="keys"></dd></div>
-            <div><dt>PII leaving your cloud</dt><dd data-k="pii"></dd></div>
-          </dl>
-          <ol class="log mono" id="log" aria-label="Audit log, synthetic data"></ol>
-        </div>
-        <figcaption id="sch-cap" class="mono cap">Illustrative scenario, synthetic data. Legacy: email, spreadsheets and a prompt wrapper with no logs. Production: intake, document parsing, KYC, risk scoring, a human review step and a decision, each written to an audit log.</figcaption>
-      </figure>
-    </section>
-
-    <section class="cred" aria-label="Verifiable background">
-      <p class="cred-label mono">// Background. Every line links to its source.</p>
-      <ul class="cred-list mono">
-        <li><a href="https://www.ft.com/high-growth-asia-pacific-ranking-2022" target="_blank" rel="noopener"><span>FT · APAC High-Growth Companies 2022</span><span>#8 overall</span><span>Dynamoney, Alex: Senior Partner 2021–25</span><span aria-hidden="true">↗</span></a></li>
-        <li><a href="https://www.ycombinator.com/companies/respaid" target="_blank" rel="noopener"><span>Y Combinator · S23</span><span>Respaid</span><span>Alex: Chief Design Officer, pre-YC</span><span aria-hidden="true">↗</span></a></li>
-        <li><a href="https://www.linkedin.com/in/andriy-zherdiy" target="_blank" rel="noopener"><span>Core &amp; internet banking</span><span>15+ yrs</span><span>Andriy: built from scratch, web · iOS · Android · API</span><span aria-hidden="true">↗</span></a></li>
+  <!-- ================= CREDIBILITY ================= -->
+  <section class="cred" aria-label="Track record">
+    <div class="wrap">
+      <ul class="cred-grid">
+        <li>
+          <p class="label">FinTech scale · Sydney <span class="who">ON</span></p>
+          <h3>Lending at national scale</h3>
+          <p>Product leadership for an SME lender’s broker and credit platforms. The lender was ranked in the FT’s APAC Top-10 high-growth companies.</p>
+        </li>
+        <li>
+          <p class="label">0→1 FinTech · Paris → YC <span class="who">ON</span></p>
+          <h3>Concept to funded MVP</h3>
+          <p>Led a B2B collections product from first concept to MVP. The company went on to Y Combinator (S23).</p>
+        </li>
+        <li>
+          <p class="label">Banking · 15+ years <span class="who">AZ</span></p>
+          <h3>Core &amp; internet banking</h3>
+          <p>Architected mission-critical banking systems: core banking, e-signature, internet banking on web, iOS and Android.</p>
+        </li>
+        <li>
+          <p class="label">Enterprise modernization <span class="who">AZ</span></p>
+          <h3>Legacy to cloud</h3>
+          <p>Migrated legacy .NET platforms to AWS microservices and designed micro-frontend architecture for enterprise teams.</p>
+        </li>
       </ul>
-    </section>
-  </main>
-</div>
+    </div>
+  </section>
+
+  <!-- ================= SCHEMATIC ================= -->
+  <section class="shift" id="shift" data-state="before" aria-labelledby="shift-title">
+    <div class="wrap">
+      <div class="shift-head">
+        <p class="label label-dark">What changes in six weeks</p>
+        <h2 id="shift-title">From workarounds to a workflow you can show the regulator.</h2>
+      </div>
+
+      <div class="toggle" role="group" aria-label="Compare before and after">
+        <button type="button" data-set="before" aria-pressed="true"><span class="dot"></span>Before: legacy &amp; unscoped AI</button>
+        <button type="button" data-set="after" aria-pressed="false"><span class="dot"></span>After: 6-week production sprint</button>
+      </div>
+
+      <figure class="diagram" aria-labelledby="diag-cap">
+        <svg id="svg" role="img" aria-labelledby="diag-cap" preserveAspectRatio="xMidYMid meet">
+          <g id="frame"></g><g id="edges"></g><g id="tokens"></g><g id="nodes"></g>
+        </svg>
+        <figcaption id="diag-cap" class="visually-hidden">Before: a loan application moves through email, spreadsheets and an unchecked AI tool, with no record. After: four steps, client intake, AI extraction and checks, human approval and an audit-ready decision, all inside your cloud.</figcaption>
+      </figure>
+
+      <ul class="outcomes" aria-live="polite">
+        <li data-before="Manual bottlenecks" data-before-sub="Applications wait in inboxes and spreadsheets"
+            data-after="One flow, no hand-offs" data-after-sub="From intake to decision in one system"></li>
+        <li data-before="No audit trail" data-before-sub="Nobody can show who decided what, or why"
+            data-after="Every step logged" data-after-sub="Audit-ready from day one"></li>
+        <li data-before="Data privacy risk" data-before-sub="Customer data pasted into third-party AI tools"
+            data-after="Your cloud, your IP" data-after-sub="Your keys, your code, human sign-off where it matters"></li>
+      </ul>
+      <p class="note">Illustrative example of a lending workflow.</p>
+    </div>
+  </section>
+
+  <!-- ================= SPRINTS (preview) ================= -->
+  <section class="sprints" id="sprints" aria-labelledby="sprints-title">
+    <div class="wrap">
+      <p class="label">Fixed scope · fixed price · 100% IP</p>
+      <h2 id="sprints-title">Three ways in. Most teams start with the Blueprint.</h2>
+      <ol class="tiers">
+        <li class="tier tier-lead">
+          <p class="label">01 · 2 weeks</p>
+          <h3>Blueprint Sprint</h3>
+          <p>Product and architecture plan for one critical workflow: risks, compliance constraints, a clickable prototype and a fixed-price build plan.</p>
+          <p class="price"><span class="num">$6,500–8,500</span> paid upfront</p>
+        </li>
+        <li class="tier">
+          <p class="label">02 · 6 weeks</p>
+          <h3>Production Pilot</h3>
+          <p>The first release of that workflow, live in your cloud, with human approval and an audit trail built in.</p>
+          <p class="price"><span class="num">$24k–35k</span> 50/50</p>
+        </li>
+        <li class="tier">
+          <p class="label">03 · from 3 months</p>
+          <h3>Fractional Retainer</h3>
+          <p>Ongoing product and technical leadership without hiring a full department. Two retainer clients at most.</p>
+          <p class="price"><span class="num">$9.5k–12k</span> per month</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+</main>
 <script src="hero.js" defer></script>
 </body>
 </html>

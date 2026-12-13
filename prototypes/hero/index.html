@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3drops · Hero prototype A · Live schematic</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="hero.css">
+</head>
+<body>
+<div class="frame">
+  <header class="bar">
+    <a class="brand" href="#"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>3drops</a>
+    <nav class="nav mono" aria-label="Primary">
+      <a href="#">Sprints</a><a href="#">Work</a><a href="#">Principals</a><a href="#">FAQ</a>
+    </nav>
+    <a class="btn btn-sm" href="#">Book a Fit Call</a>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="h1">
+      <div class="hero-copy">
+        <p class="eyebrow mono"><span class="tick" aria-hidden="true"></span>Principal-led product &amp; engineering · Regulated B2B</p>
+        <h1 id="h1">Ship the first production slice of a regulated workflow in six weeks.</h1>
+        <div class="hero-sub">
+          <p>A product director and a principal architect. We scope it, build it and stay accountable: human review where it matters, an audit trail on every step, your keys, your code.</p>
+          <div class="actions">
+            <a class="btn" href="#">Book a 25-min Fit Call <span aria-hidden="true">→</span></a>
+            <a class="btn btn-ghost" href="#">Blueprint Sprint · <span class="mono">$6,500</span></a>
+          </div>
+        </div>
+      </div>
+
+      <figure class="schematic" id="schematic" data-state="legacy" aria-labelledby="sch-cap">
+        <div class="sch-head mono">
+          <span class="sch-id">FIG.01 · SME loan application</span>
+          <div class="toggle" role="group" aria-label="Architecture state">
+            <button type="button" data-set="legacy" aria-pressed="true">Legacy<span class="long"> / Unscoped AI</span></button>
+            <button type="button" data-set="production" aria-pressed="false">Production<span class="long"> architecture</span></button>
+          </div>
+        </div>
+
+        <div class="sch-canvas">
+          <svg id="svg" role="img" aria-labelledby="sch-cap" preserveAspectRatio="xMidYMid meet">
+            <defs>
+              <pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse">
+                <path d="M20 0H0V20" fill="none" class="grid-line"/>
+              </pattern>
+            </defs>
+            <rect class="grid-bg" width="100%" height="100%" fill="url(#grid)"/>
+            <g id="bus"></g>
+            <g id="edges"></g>
+            <g id="tokens"></g>
+            <g id="nodes"></g>
+          </svg>
+          <div class="crosshair" aria-hidden="true"><span class="ch-x"></span><span class="ch-y"></span><b class="ch-read mono"></b></div>
+          <span class="corner tl" aria-hidden="true"></span><span class="corner tr" aria-hidden="true"></span>
+          <span class="corner bl" aria-hidden="true"></span><span class="corner br" aria-hidden="true"></span>
+        </div>
+
+        <div class="sch-foot">
+          <dl class="spec mono" aria-live="polite">
+            <div><dt>Audit coverage</dt><dd data-k="audit"></dd></div>
+            <div><dt>Human checkpoint</dt><dd data-k="hitl"></dd></div>
+            <div><dt>Model keys</dt><dd data-k="keys"></dd></div>
+            <div><dt>PII leaving your cloud</dt><dd data-k="pii"></dd></div>
+          </dl>
+          <ol class="log mono" id="log" aria-label="Audit log, synthetic data"></ol>
+        </div>
+        <figcaption id="sch-cap" class="mono cap">Illustrative scenario, synthetic data. Legacy: email, spreadsheets and a prompt wrapper with no logs. Production: intake, document parsing, KYC, risk scoring, a human review step and a decision, each written to an audit log.</figcaption>
+      </figure>
+    </section>
+
+    <section class="cred" aria-label="Verifiable background">
+      <p class="cred-label mono">// Background. Every line links to its source.</p>
+      <ul class="cred-list mono">
+        <li><a href="https://www.ft.com/high-growth-asia-pacific-ranking-2022" target="_blank" rel="noopener"><span>FT · APAC High-Growth Companies 2022</span><span>#8 overall</span><span>Dynamoney, Alex: Senior Partner 2021–25</span><span aria-hidden="true">↗</span></a></li>
+        <li><a href="https://www.ycombinator.com/companies/respaid" target="_blank" rel="noopener"><span>Y Combinator · S23</span><span>Respaid</span><span>Alex: Chief Design Officer, pre-YC</span><span aria-hidden="true">↗</span></a></li>
+        <li><a href="https://www.linkedin.com/in/andriy-zherdiy" target="_blank" rel="noopener"><span>Core &amp; internet banking</span><span>15+ yrs</span><span>Andriy: built from scratch, web · iOS · Android · API</span><span aria-hidden="true">↗</span></a></li>
+      </ul>
+    </section>
+  </main>
+</div>
+<script src="hero.js" defer></script>
+</body>
+</html>

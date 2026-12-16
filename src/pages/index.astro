@@ -1,0 +1,244 @@
+---
+import Base from '../layouts/Base.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import Portrait from '../components/Portrait.astro';
+import SectionHead from '../components/SectionHead.astro';
+import ProcessToggle from '../components/react/ProcessToggle.tsx';
+import CaseStudies from '../components/react/CaseStudies.tsx';
+import { site, credibility, principals, sprints, cases, principles, faq } from '../data/site';
+import { homeSchema } from '../lib/schema';
+---
+
+<Base jsonLd={homeSchema()}>
+  <Header />
+
+  <main id="main">
+    <!-- HERO -->
+    <section aria-labelledby="hero-title" class="pt-32 pb-20 md:pt-40 md:pb-24 lg:pt-44">
+      <div class="wrap">
+        <p class="mark">Principal-led product &amp; engineering for regulated B2B</p>
+
+        <h1 id="hero-title" class="mt-6 max-w-[16ch] text-[2.6rem] leading-[1.02] min-[400px]:text-[2.9rem] sm:text-[4rem] lg:text-[5.4rem] lg:leading-[0.98]">
+          Ship AI-enabled workflows and modernize legacy systems in <em class="text-accent">6&nbsp;weeks</em>, not 12&nbsp;months.
+        </h1>
+
+        <div class="mt-12 grid gap-10 border-t border-line pt-8 md:mt-16 lg:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)] lg:gap-16">
+          <p class="lede">
+            Fixed-scope product leadership and enterprise architecture for FinTech, lending, logistics, and operational B2B platforms. You work directly with a Product Director and a Principal Architect, from scope lock to production in your own cloud.
+          </p>
+
+          <div class="flex flex-col gap-6">
+            <div class="flex flex-col items-start gap-4 sm:flex-row sm:items-center sm:gap-6">
+              <a href="/book" class="btn btn-primary h-14 px-7 text-[1.02rem]" data-cta="hero-primary">Book a 25-Min Fit Call</a>
+              <a href="#sprints" class="link py-2" data-cta="hero-secondary">See Sprint Scope &amp; Pricing</a>
+            </div>
+            <div class="flex items-center gap-3.5 text-[0.93rem] text-ink-2">
+              <span class="flex -space-x-2 empty:hidden">
+                {principals.map((p) => <Portrait size="avatar" src={p.photo} initials={p.initials} alt="" eager photoOnly />)}
+              </span>
+              <p>
+                Led directly by <strong class="font-medium text-ink">Oleksandr Nikiforov</strong> &amp; <strong class="font-medium text-ink">Andriy Zherdiy</strong>.
+                {site.slotMonth && (
+                  <span class="mt-1 flex items-center gap-2 font-mono text-[0.82rem] text-ink">
+                    <span class="size-2 rounded-full bg-ok" aria-hidden="true"></span>
+                    {site.slotsOpen} sprint slot open for {site.slotMonth}
+                  </span>
+                )}
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- §01 CREDIBILITY -->
+    <section aria-labelledby="cred-title" class="pb-24 lg:pb-28">
+      <div class="wrap">
+        <div class="border-t border-ink pt-5">
+          <h2 id="cred-title" class="mark"><b>§01</b>Prior experience of our principals</h2>
+        </div>
+        <ul class="mt-8 grid gap-y-8 sm:grid-cols-2 lg:grid-cols-4">
+          {credibility.map((c) => (
+            <li class="border-line sm:px-6 sm:odd:pl-0 sm:even:border-l lg:border-l lg:px-6 lg:first:border-l-0 lg:first:pl-0 lg:last:pr-0">
+              <p class="font-display text-[1.3rem] leading-tight font-medium tracking-[-0.015em]">{c.label}</p>
+              <p class="mt-3 text-[0.95rem] leading-relaxed text-ink-2">{c.text}</p>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+
+    <!-- §02 BEFORE / AFTER (dark) -->
+    <section id="how-it-works" aria-labelledby="contrast-title" class="on-dark section bg-obsidian text-mist">
+      <div class="wrap">
+        <SectionHead n="02" label="How it works" titleId="contrast-title" dark>
+          <Fragment slot="title">Why 6 focused weeks outperform a <span class="whitespace-nowrap">12-month</span> agency roadmap.</Fragment>
+        </SectionHead>
+        <ProcessToggle client:visible />
+        <p class="mt-8 font-mono text-[0.8rem] text-mist-2">Illustrative example: a regulated intake-to-decision workflow.</p>
+      </div>
+    </section>
+
+    <!-- §03 PRINCIPALS -->
+    <section id="principals" aria-labelledby="principals-title" class="section">
+      <div class="wrap">
+        <SectionHead n="03" label="Meet the principals" titleId="principals-title">
+          <Fragment slot="title">No account managers. No junior handoffs. Just two principals.</Fragment>
+          <p class="lede mt-6">The two people on your fit call are the two people in your repository, your demos, and your release sign-off.</p>
+        </SectionHead>
+
+        <div class="mt-16 grid gap-14 lg:mt-20 lg:grid-cols-2 lg:gap-0">
+          {principals.map((p, i) => (
+            <article class:list={['flex flex-col', i === 0 ? 'lg:pr-12' : 'lg:border-l lg:border-line lg:pl-12']}>
+              <div class="grid grid-cols-[7.5rem_1fr] items-end gap-5 sm:grid-cols-[10rem_1fr] sm:gap-7">
+                <Portrait src={p.photo} initials={p.initials} alt={`Portrait of ${p.name}`} />
+                <div>
+                  <h3 class="text-[1.75rem] leading-[1.05] sm:text-[2.1rem]">{p.name}</h3>
+                  <p class="mt-2 text-[0.93rem] leading-snug text-ink-2">{p.role}</p>
+                </div>
+              </div>
+              <p class="mt-7 border-t border-line pt-6 leading-relaxed text-ink-2">{p.bio}</p>
+              <ul class="mt-6 flex flex-wrap gap-2" aria-label="Core competencies">
+                {p.tags.map((t) => <li class="tag">{t}</li>)}
+              </ul>
+              <a href={p.linkedin} target="_blank" rel="noopener noreferrer" class="link mt-6 inline-flex w-fit items-center gap-1.5 text-[0.95rem]" data-cta={`linkedin-${p.id}`}>
+                LinkedIn <span aria-hidden="true">↗</span><span class="sr-only">: {p.name} (opens in a new tab)</span>
+              </a>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- §04 SPRINTS: a rate card, one row per engagement -->
+    <section id="sprints" aria-labelledby="sprints-title" class="section bg-paper-2/70">
+      <div class="wrap">
+        <SectionHead n="04" label="Productized sprints" titleId="sprints-title">
+          <Fragment slot="title">Three <span class="whitespace-nowrap">fixed-scope</span> ways to work with us.</Fragment>
+          <p class="lede mt-6">Transparent pricing, concrete business deliverables, and 100% IP ownership.</p>
+        </SectionHead>
+
+        <ol class="mt-14 lg:mt-20">
+          {sprints.map((s) => (
+            <li class:list={[
+              'relative grid gap-6 py-10 md:grid-cols-[5rem_minmax(0,1fr)] lg:grid-cols-[14rem_minmax(0,1.1fr)_minmax(0,1fr)_14rem] lg:gap-10',
+              s.featured ? 'rounded-[var(--radius-sm)] border-2 border-accent bg-surface px-5 sm:px-8 lg:-mx-8 lg:px-8' : 'border-b border-line last:border-b-0',
+            ]}>
+              {s.featured && (
+                <p class="absolute -top-3.5 left-5 rounded-[var(--radius-xs)] bg-accent px-2.5 py-1 font-mono text-[0.72rem] font-medium text-white sm:left-8">Recommended start</p>
+              )}
+              <div class="flex items-baseline gap-4 md:flex-col md:gap-3">
+                <span class="numeral text-[3.2rem] text-ink lg:text-[4.2rem]" aria-hidden="true">{s.index}</span>
+                <span class="label">{s.term}</span>
+              </div>
+
+              <div>
+                <h3 class="text-[1.65rem] leading-[1.1] sm:text-[1.9rem]">{s.name}</h3>
+                <p class="mt-3 leading-relaxed text-ink">{s.pitch}</p>
+                {s.note && <p class="mt-4 font-mono text-[0.82rem] text-ink">{s.note}</p>}
+              </div>
+
+              <ul class="flex flex-col text-[0.95rem] leading-snug text-ink-2 md:col-start-2 lg:col-start-auto">
+                {s.deliverables.map((d) => <li class="border-t border-line py-2.5 first:border-t-0 first:pt-0">{d}</li>)}
+              </ul>
+
+              <div class="flex flex-col gap-5 md:col-start-2 lg:col-start-auto lg:items-end lg:text-right">
+                <p class="flex items-baseline gap-1.5 lg:flex-col lg:items-end lg:gap-1">
+                  <span class="font-mono text-[1.6rem] font-medium tracking-[-0.02em] text-ink">{s.price}</span>
+                  {s.priceUnit && <span class="font-mono text-[0.9rem] text-ink-2">{s.priceUnit}</span>}
+                </p>
+                <a href={`/book?tier=${s.index}`} class:list={['btn w-full sm:w-auto lg:w-full', s.featured ? 'btn-primary' : 'btn-ghost']} data-cta={s.ctaId}>
+                  {s.cta}
+                </a>
+              </div>
+            </li>
+          ))}
+        </ol>
+        <p class="mt-10 font-mono text-[0.82rem] text-ink-2">All prices in USD. Final scope and quote are fixed in writing before kickoff.</p>
+      </div>
+    </section>
+
+    <!-- §05 TRACK RECORD -->
+    <section id="track-record" aria-labelledby="track-title" class="section">
+      <div class="wrap">
+        <SectionHead n="05" label="Selected track record, NDA-safe" titleId="track-title">
+          <Fragment slot="title">Proven in <span class="whitespace-nowrap">high-stakes</span> environments.</Fragment>
+          <p class="lede mt-6">Representative initiatives led by our principals prior to founding {site.name}. Deeper walkthroughs available live under NDA.</p>
+        </SectionHead>
+        <CaseStudies client:visible cases={cases} />
+      </div>
+    </section>
+
+    <!-- §06 HOW WE WORK -->
+    <section aria-labelledby="principles-title" class="pb-24 lg:pb-32">
+      <div class="wrap">
+        <div class="grid gap-10 border-t border-ink pt-5 lg:grid-cols-[14rem_minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-10">
+          <p class="mark"><b>§06</b>How we work</p>
+          <h2 id="principles-title" class="h2 max-w-[14ch]">Four terms in every engagement.</h2>
+          <ol class="grid gap-x-10 gap-y-8 sm:grid-cols-2">
+            {principles.map((p, i) => (
+              <li>
+                <h3 class="flex items-baseline gap-3 text-[1.35rem] leading-tight">
+                  <span class="font-mono text-[0.78rem] font-medium tracking-normal text-ink-3">0{i + 1}</span>
+                  {p.title}
+                </h3>
+                <p class="mt-2 text-[0.95rem] leading-relaxed text-ink-2">{p.text}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- §07 FAQ -->
+    <section id="faq" aria-labelledby="faq-title" class="section bg-paper-2/70">
+      <div class="wrap">
+        <div class="grid gap-10 border-t border-ink pt-5 lg:grid-cols-[14rem_minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-10">
+          <p class="mark"><b>§07</b>FAQ</p>
+          <div>
+            <h2 id="faq-title" class="h2">Straight answers.</h2>
+            <p class="mt-6 max-w-sm text-ink-2">Something else on your mind? Ask it on the fit call, or email <a class="link" href={`mailto:${site.email}`}>{site.email}</a>.</p>
+          </div>
+          <div>
+            {faq.map((f, i) => (
+              <details class="group border-b border-line first:border-t" name="faq" open={i === 0}>
+                <summary class="flex list-none items-start justify-between gap-6 py-6 text-left font-display text-[1.25rem] leading-snug font-medium tracking-[-0.015em] transition-colors hover:text-accent md:text-[1.4rem] [&::-webkit-details-marker]:hidden">
+                  <span>{f.q}</span>
+                  <svg aria-hidden="true" class="mt-2 shrink-0" width="14" height="14" viewBox="0 0 14 14"><path d="M1 7h12" stroke="currentColor" stroke-width="1.5"/><path d="M7 1v12" stroke="currentColor" stroke-width="1.5" class="group-open:hidden"/></svg>
+                </summary>
+                <p class="max-w-[62ch] pr-10 pb-7 leading-relaxed text-ink-2">{f.a}</p>
+              </details>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- §08 CLOSING CALL (dark) -->
+    <section aria-labelledby="final-title" class="on-dark bg-obsidian text-mist">
+      <div class="wrap py-24 md:py-32">
+        <div class="grid gap-10 border-t border-mist/30 pt-5 lg:grid-cols-[14rem_minmax(0,1.4fr)_minmax(0,1fr)] lg:gap-10">
+          <p class="mark"><b>§08</b>Next step</p>
+          <div>
+            <h2 id="final-title" class="h2 max-w-[20ch] text-white">Ready to unblock a legacy bottleneck or ship a regulated AI workflow?</h2>
+            <p class="mt-6 max-w-[56ch] text-lg leading-relaxed text-mist-2">
+              Book a 25-minute fit call directly with Oleksandr and Andriy. No sales deck, just an honest product and architectural assessment of whether a 2-week Blueprint makes sense.
+            </p>
+          </div>
+          <div class="flex flex-col items-start gap-5 lg:items-end lg:justify-end">
+            <span class="flex -space-x-2 empty:hidden" aria-hidden="true">
+              {principals.map((p) => <Portrait size="avatar" src={p.photo} initials={p.initials} alt="" dark large photoOnly />)}
+            </span>
+            <a href="/book" class="btn btn-primary h-14 px-7 text-[1.02rem]" data-cta="final-primary">Book a 25-Min Fit Call</a>
+            <p class="text-[0.95rem] text-mist-2 lg:text-right">
+              Prefer email first?<br class="hidden lg:block" /> <a href={`mailto:${site.email}`} class="font-medium text-white underline decoration-mist-2/50 underline-offset-4 hover:decoration-white" data-cta="final-email">{site.email}</a>
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <Footer />
+</Base>

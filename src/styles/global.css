@@ -1,0 +1,131 @@
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: 'IBM Plex Sans Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-display: 'Newsreader Variable', 'Iowan Old Style', Georgia, serif;
+  --font-serif: 'Newsreader Variable', 'Iowan Old Style', Georgia, serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --color-paper: #f8f7f4;
+  --color-paper-2: #f1efea;
+  --color-surface: #ffffff;
+  --color-line: #e6e4df;
+  --color-ink: #141619;
+  --color-ink-2: #525866;
+  --color-ink-3: #5d6271;
+
+  --color-obsidian: #121417;
+  --color-obsidian-2: #1a1d22;
+  --color-obsidian-line: #2a2e35;
+  --color-mist: #f3f4f6;
+  --color-mist-2: #9ca3af;
+
+  --color-accent: #1e40af;
+  --color-accent-hover: #1e3a8a;
+  --color-accent-soft: #eef2ff;
+  --color-accent-bright: #93b4ff;
+  --color-ok: #10b981;
+
+  --color-risk: #b91c1c;
+  --color-risk-soft: #fef2f2;
+  --color-risk-bright: #f87171;
+
+  --tracking-display: -0.02em;
+  --container-site: 1160px;
+  --container-prose: 66ch;
+
+  --radius-xs: 2px;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+  }
+  body {
+    @apply bg-paper text-ink font-sans antialiased;
+    font-size: 1rem;
+    line-height: 1.6;
+  }
+  @media (min-width: 768px) {
+    body { font-size: 1.0625rem; }
+  }
+  h1, h2, h3 {
+    @apply font-display text-balance;
+    font-weight: 500;
+    letter-spacing: var(--tracking-display);
+    font-optical-sizing: auto;
+  }
+  p { text-wrap: pretty; }
+  ::selection { background: #c7d2fe; color: #141619; }
+  a[href], button:not(:disabled), summary, select, label[for], [role='button'] { cursor: pointer; }
+  button:disabled { cursor: not-allowed; }
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+    border-radius: var(--radius-xs);
+  }
+  .on-dark :focus-visible { outline-color: var(--color-accent-bright); }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@layer components {
+  .wrap {
+    @apply mx-auto w-full px-5 sm:px-8;
+    max-width: calc(var(--container-site) + 4rem);
+  }
+  .section {
+    @apply py-24 lg:py-32;
+  }
+  /* Section mark in the margin: "§03  How it works". Mono, sentence case, no wide tracking. */
+  .mark {
+    @apply font-mono text-[0.8rem] leading-6 font-medium text-ink-3;
+  }
+  .mark b { @apply mr-3 font-medium text-ink; }
+  .on-dark .mark { @apply text-mist-2; }
+  .on-dark .mark b { @apply text-mist; }
+  .label {
+    @apply font-mono text-[0.78rem] font-medium text-ink-3;
+  }
+  .h2 {
+    @apply text-[2.1rem] leading-[1.08] sm:text-[2.6rem] lg:text-[3.15rem];
+  }
+  .lede {
+    @apply text-ink-2 text-lg leading-relaxed md:text-[1.2rem];
+    max-width: var(--container-prose);
+  }
+  .numeral {
+    @apply font-display leading-none font-normal tracking-[-0.03em];
+    font-variant-numeric: lining-nums;
+  }
+
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-[var(--radius-sm)] font-medium whitespace-nowrap transition-[background-color,color,border-color,transform] duration-150;
+    min-height: 3rem;
+    padding: 0 1.35rem;
+  }
+  .btn-sm { min-height: 2.5rem; padding: 0 1rem; font-size: 0.9rem; }
+  .btn-primary { @apply bg-accent text-white; }
+  .btn-primary:hover { @apply bg-accent-hover; }
+  .btn:active { transform: translateY(1px); }
+  .btn-ghost { @apply border border-ink/25 bg-transparent text-ink; }
+  .btn-ghost:hover { @apply border-ink bg-ink text-paper; }
+
+  .tag {
+    @apply inline-flex items-center rounded-[var(--radius-xs)] border border-line px-2.5 py-1 font-mono text-[0.75rem] text-ink-2;
+  }
+  .link {
+    @apply font-medium text-ink underline decoration-ink/25 decoration-1 underline-offset-[5px] transition-colors;
+  }
+  .link:hover { @apply decoration-accent text-accent; }
+}

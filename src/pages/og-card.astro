@@ -1,0 +1,23 @@
+---
+// Source for /public/og.png (1200×630). Regenerate with `npm run og` (see README).
+import Base from '../layouts/Base.astro';
+import Logo from '../components/Logo.astro';
+import { sprints } from '../data/site';
+---
+<Base title="OG card" path="/og-card" noindex>
+  <div id="card" class="relative flex h-[630px] w-[1200px] flex-col justify-between overflow-hidden bg-paper p-[72px]">
+    <div class="relative flex items-center justify-between">
+      <Logo class="text-[30px] [&_svg]:size-8" />
+      <p class="font-mono text-[17px] text-ink-2">Principal-led product &amp; engineering · Regulated B2B</p>
+    </div>
+    <h1 class="relative max-w-[980px] text-[84px] leading-[1.0]">
+      Ship AI-enabled workflows and modernize legacy systems in <em class="text-accent">6&nbsp;weeks</em>, not 12&nbsp;months.
+    </h1>
+    <div class="relative flex items-center justify-between gap-6 border-t border-line pt-7">
+      <p class="text-[21px] whitespace-nowrap text-ink-2">Led by <b class="font-medium text-ink">Oleksandr Nikiforov</b> &amp; <b class="font-medium text-ink">Andriy Zherdiy</b></p>
+      <p class="flex gap-3 font-mono text-[16px] whitespace-nowrap text-ink">
+        {sprints.map((s) => <span class="rounded-[2px] border border-ink/25 px-3 py-1.5">{s.price.replace('From ', '')}{s.priceUnit ? ' ' + s.priceUnit : ''}</span>)}
+      </p>
+    </div>
+  </div>
+</Base>

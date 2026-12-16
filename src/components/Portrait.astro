@@ -1,0 +1,38 @@
+---
+import fs from 'node:fs';
+import path from 'node:path';
+
+interface Props {
+  src: string;
+  initials: string;
+  alt: string;
+  size?: 'avatar' | 'card';
+  class?: string;
+  eager?: boolean;
+  dark?: boolean;
+  large?: boolean;
+  /** Render nothing until the real photo exists (used where initials would read as unfinished). */
+  photoOnly?: boolean;
+}
+const { src, initials, alt, size = 'card', class: cls = '', eager = false, dark = false, large = false, photoOnly = false } = Astro.props;
+
+// Portraits live in /public/img/team. Until real photos are added, a typographic placeholder is shown.
+const hasPhoto = fs.existsSync(path.join(process.cwd(), 'public', src));
+const dim = large ? 44 : 32;
+const avatarCls = [large ? 'size-11 text-[0.75rem]' : 'size-8 text-[0.62rem]', dark ? 'ring-obsidian' : 'ring-paper', 'rounded-full ring-2'];
+---
+{
+  photoOnly && !hasPhoto ? null : size === 'avatar' ? (
+    hasPhoto ? (
+      <img src={src} alt="" width={dim} height={dim} loading={eager ? 'eager' : 'lazy'} decoding="async" class:list={[...avatarCls, 'object-cover', cls]} />
+    ) : (
+      <span aria-hidden="true" class:list={[...avatarCls, 'grid place-items-center font-mono font-medium', dark ? 'bg-mist text-obsidian' : 'bg-ink text-paper', cls]}>{initials}</span>
+    )
+  ) : hasPhoto ? (
+    <img src={src} alt={alt} width="720" height="840" loading={eager ? 'eager' : 'lazy'} decoding="async" class:list={['aspect-[6/7] w-full bg-paper-2 object-cover grayscale-[15%]', cls]} />
+  ) : (
+    <div role="img" aria-label={`${alt} (photo coming soon)`} class:list={['relative grid aspect-[6/7] w-full place-items-center bg-paper-2', cls]}>
+      <span class="numeral text-[3.2rem] text-[#7a7e88] italic sm:text-[4.2rem]">{initials}</span>
+    </div>
+  )
+}

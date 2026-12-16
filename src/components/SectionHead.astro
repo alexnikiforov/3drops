@@ -1,0 +1,18 @@
+---
+// Section opening used across the home page: an ink rule, the §-mark in the margin column, then the heading.
+interface Props {
+  n: string;
+  label: string;
+  titleId: string;
+  dark?: boolean;
+  class?: string;
+}
+const { n, label, titleId, dark = false, class: cls = '' } = Astro.props;
+---
+<div class:list={['grid gap-5 border-t pt-5 lg:grid-cols-[14rem_minmax(0,1fr)] lg:gap-10', dark ? 'border-mist/30' : 'border-ink', cls]}>
+  <p class="mark"><b>§{n}</b>{label}</p>
+  <div>
+    <h2 id={titleId} class:list={['h2 max-w-[22ch]', dark && 'text-white']}><slot name="title" /></h2>
+    <slot />
+  </div>
+</div>

@@ -1,1 +1,53 @@
-3drops.agency
+# 3drops.agency
+
+Marketing site for 3drops — principal-led, fixed-scope product & engineering sprints for regulated B2B.
+
+Astro 7 + Tailwind CSS 4, React islands only for the before/after toggle and case-study modal. FAQ is native `<details>`. Hosted on Cloudflare Pages (static + Pages Functions).
+
+## Commands
+
+```bash
+npm install
+npm run dev          # http://localhost:4321
+npm run build        # → dist/
+npm run preview
+npm run check        # astro check + Functions typecheck
+npm run og           # regenerate public/og.png from /og-card (needs `npm run preview` running)
+npm run pages:dev    # build output + Functions locally via wrangler
+npm run deploy       # build + wrangler pages deploy
+```
+
+## Where things live
+
+| What | File |
+| --- | --- |
+| All copy, prices, people, cases, FAQ | `src/data/site.ts` |
+| Home (`/`) | `src/pages/index.astro` |
+| Qualification & booking (`/book`) | `src/pages/book.astro` |
+| Before/after toggle | `src/components/react/ProcessToggle.tsx` |
+| Case-study modal | `src/components/react/CaseStudies.tsx` |
+| JSON-LD (Organization, Person, Service, FAQPage) | `src/lib/schema.ts` |
+| `/llms.txt`, `/robots.txt`, `/sitemap.xml` | `src/pages/*.ts` (generated from `site.ts`) |
+| Design tokens | `src/styles/global.css` (`@theme`) |
+| Booking webhook → email / Slack / Telegram | `functions/api/cal-webhook.ts` |
+| Contact endpoint (Resend) | `functions/api/contact.ts` |
+
+The "1 sprint slot open for …" line defaults to next month at build time. Set `site.slotMonth` / `site.slotsOpen` in `site.ts` to pin it.
+
+## Before launch
+
+1. **Portraits.** Add `public/img/team/oleksandr.jpg` and `public/img/team/andriy.jpg` (portrait 6:7, ~720×840, same grade/background). Until then a typographic placeholder is shown. Then run `npm run og` if you want the faces on the OG card too.
+2. **Cal.com.** Create a *collective* event (both principals as hosts) at `cal.com/3drops/30min`, or change `site.calLink`. Booking questions (the identifiers must match exactly):
+   - `email` (built-in), `company`: "Company URL" (short text, required)
+   - `objective`: "Primary objective" (select, required): Legacy Modernization / AI Workflow Integration / 0→1 Regulated MVP / Advisory
+   - `budget`: "Estimated budget range" (select, required): <$10k / $10k–$25k / $25k–$50k / $50k+
+   - Optional: under Advanced, require a work email (block free email domains).
+   - `/book?tier=01|02|03` pre-fills `objective` and `notes`.
+3. **Webhook.** In Cal.com → Settings → Developer → Webhooks, add `https://3drops.agency/api/cal-webhook`, trigger *Booking Created*, with a secret, and set `CAL_WEBHOOK_SECRET` to the same value.
+4. **Env vars** (Cloudflare Pages → Settings → Variables): see `.env.example`. Resend needs a verified sending domain for `NOTIFY_FROM`.
+5. **Analytics.** Add `3drops.agency` in Plausible. Custom events to create as goals: `CTA Click` (prop `cta`), `Diagram Toggle` (prop `state`), `Case Open`, `Booking View`, `Booking Completed` (prop `tier`). Set `site.plausibleDomain = null` to disable.
+6. **Email.** Make sure `hello@3drops.agency` exists.
+
+## Deploy (Cloudflare Pages)
+
+Connect the repo: build command `npm run build`, output `dist`, Node 22+. The custom domain comes from `public/CNAME`/Pages settings. `public/_headers` sets security and cache headers.

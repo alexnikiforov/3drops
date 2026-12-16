@@ -1,0 +1,12 @@
+---
+interface Props { class?: string; dark?: boolean }
+const { class: cls = '', dark = false } = Astro.props;
+---
+<span class:list={['inline-flex items-center gap-2.5 font-display text-[1.4rem] font-semibold tracking-[-0.025em]', cls]}>
+  <svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true">
+    <circle cx="5" cy="11" r="3.4" fill={dark ? '#F3F4F6' : '#141619'} />
+    <circle cx="11" cy="11" r="3.4" fill={dark ? '#F3F4F6' : '#141619'} opacity="0.55" />
+    <circle cx="17" cy="11" r="3.4" fill={dark ? '#93B4FF' : '#1E40AF'} />
+  </svg>
+  3drops
+</span>

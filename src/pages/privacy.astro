@@ -1,0 +1,22 @@
+---
+import Legal from '../layouts/Legal.astro';
+import { site } from '../data/site';
+---
+<Legal title="Privacy Policy" description="How 3drops handles personal data on this website and during booking." path="/privacy" updated="December 2026">
+  <p>This policy explains what personal data {site.name} collects through {site.domain}, why, and what rights you have. We keep collection to the minimum needed to respond to you.</p>
+
+  <h2>Analytics</h2>
+  <p>We use Plausible, a privacy-first analytics service. It does not use cookies, does not collect personal data and does not track you across sites. We measure aggregate page views and clicks on buttons such as “Book a Fit Call”.</p>
+
+  <h2>Booking a call</h2>
+  <p>Bookings are handled by Cal.com. When you book, you provide your name, work email, company URL, primary objective and an estimated budget range. We use this only to prepare for the call and to follow up about your request. Cal.com processes this data on our behalf under its own <a href="https://cal.com/privacy" target="_blank" rel="noopener noreferrer">privacy policy</a>.</p>
+
+  <h2>Email</h2>
+  <p>If you email us, we keep the correspondence for as long as needed to handle your inquiry and any resulting engagement.</p>
+
+  <h2>Client data</h2>
+  <p>Client project data is handled under the engagement contract and NDA. We build inside client-controlled infrastructure and do not store client production data on our own servers.</p>
+
+  <h2>Your rights</h2>
+  <p>Under GDPR, UK GDPR, the Australian Privacy Act and applicable US state laws, you may request access to, correction of, or deletion of your personal data. Email <a href={`mailto:${site.email}`}>{site.email}</a> and we will respond within 30 days.</p>
+</Legal>

@@ -2,22 +2,24 @@
 // Source for /public/og.png (1200×630). Regenerate with `npm run og` (see README).
 import Base from '../layouts/Base.astro';
 import Logo from '../components/Logo.astro';
+import RouteDiagram from '../components/RouteDiagram.astro';
 import { sprints } from '../data/site';
 ---
 <Base title="OG card" path="/og-card" noindex>
-  <div id="card" class="relative flex h-[630px] w-[1200px] flex-col justify-between overflow-hidden bg-paper p-[72px]">
-    <div class="relative flex items-center justify-between">
-      <Logo class="text-[30px] [&_svg]:size-8" />
-      <p class="font-mono text-[17px] text-ink-2">Principal-led product &amp; engineering · Regulated B2B</p>
-    </div>
-    <h1 class="relative max-w-[980px] text-[84px] leading-[1.0]">
-      Ship AI-enabled workflows and modernize legacy systems in <em class="text-accent">6&nbsp;weeks</em>, not 12&nbsp;months.
-    </h1>
-    <div class="relative flex items-center justify-between gap-6 border-t border-line pt-7">
-      <p class="text-[21px] whitespace-nowrap text-ink-2">Led by <b class="font-medium text-ink">Oleksandr Nikiforov</b> &amp; <b class="font-medium text-ink">Andriy Zherdiy</b></p>
-      <p class="flex gap-3 font-mono text-[16px] whitespace-nowrap text-ink">
-        {sprints.map((s) => <span class="rounded-[2px] border border-ink/25 px-3 py-1.5">{s.price.replace('From ', '')}{s.priceUnit ? ' ' + s.priceUnit : ''}</span>)}
+  <div id="card" class="relative grid h-[630px] w-[1200px] grid-cols-[520px_1fr] overflow-hidden bg-bg">
+    <div class="flex flex-col justify-between p-[64px] pr-0">
+      <Logo class="text-[30px]" />
+      <div>
+        <p class="kicker kicker-ok !text-[15px]">Product and architecture for regulated fintech</p>
+        <h1 class="mt-6 text-[92px] leading-[0.92] font-bold tracking-[-0.04em]">Your workflow, <span class="text-ok">re&#8209;routed.</span></h1>
+      </div>
+      <p class="flex gap-3 font-mono text-[15px] whitespace-nowrap text-text-2">
+        <span>Live in 8 weeks</span><span>·</span>
+        {sprints.slice(0, 2).map((s) => <span class="text-text">{s.price.replace('From ', '')}</span>)}
       </p>
+    </div>
+    <div class="relative py-[56px] pr-[40px]">
+      <RouteDiagram layout="wide" static />
     </div>
   </div>
 </Base>

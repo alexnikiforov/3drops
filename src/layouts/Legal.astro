@@ -10,9 +10,9 @@ const { title, description, path, updated } = Astro.props;
   <Header />
   <main id="main" class="wrap pt-32 pb-24 md:pt-40">
     <article class="max-w-[68ch]">
-      <p class="label">Last updated · {updated}</p>
-      <h1 class="mt-4 text-[2.6rem] leading-tight md:text-[3.4rem]">{title}</h1>
-      <div class="legal mt-10 flex flex-col gap-5 leading-relaxed text-ink-2 [&_a]:font-medium [&_a]:text-ink [&_a]:underline [&_a]:underline-offset-4 [&_h2]:mt-6 [&_h2]:text-[1.5rem] [&_h2]:text-ink [&_ul]:list-disc [&_ul]:pl-5">
+      <p class="kicker">Last updated · {updated}</p>
+      <h1 class="mt-5 text-[2.6rem] leading-tight font-bold tracking-[-0.03em] md:text-[3.4rem]">{title}</h1>
+      <div class="legal mt-10 flex flex-col gap-5 leading-relaxed text-text-2 [&_a]:font-medium [&_a]:text-text [&_a]:underline [&_a]:underline-offset-4 [&_h2]:mt-6 [&_h2]:text-[1.5rem] [&_h2]:font-semibold [&_h2]:text-text [&_ul]:list-disc [&_ul]:pl-5">
         <slot />
       </div>
     </article>

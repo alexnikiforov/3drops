@@ -9,30 +9,61 @@ interface Props {
   size?: 'avatar' | 'card';
   class?: string;
   eager?: boolean;
-  dark?: boolean;
-  large?: boolean;
-  /** Render nothing until the real photo exists (used where initials would read as unfinished). */
+  /** Render nothing until the real photo exists. */
   photoOnly?: boolean;
+  variant?: number;
 }
-const { src, initials, alt, size = 'card', class: cls = '', eager = false, dark = false, large = false, photoOnly = false } = Astro.props;
+const { src, initials, alt, size = 'card', class: cls = '', eager = false, photoOnly = false, variant = 0 } = Astro.props;
 
-// Portraits live in /public/img/team. Until real photos are added, a typographic placeholder is shown.
+// Portraits live in /public/img/team. Until real photos exist, a line drawing stands in.
 const hasPhoto = fs.existsSync(path.join(process.cwd(), 'public', src));
-const dim = large ? 44 : 32;
-const avatarCls = [large ? 'size-11 text-[0.75rem]' : 'size-8 text-[0.62rem]', dark ? 'ring-obsidian' : 'ring-paper', 'rounded-full ring-2'];
+
+// Contour-line bust: offset outlines of a head and shoulders, drawn like a survey map.
+const headW = variant ? 62 : 58;
+const headH = variant ? 76 : 80;
+const cx = 120;
+const cy = 112;
+const rings = Array.from({ length: 7 }, (_, i) => i * 9);
+const bust = (o: number) => {
+  const hw = headW + o;
+  const hh = headH + o;
+  const top = cy - hh;
+  const chin = cy + hh * 0.92;
+  const neck = 26 + o * 0.6;
+  const sh = 118 + o * 1.1;
+  const base = 290;
+  return [
+    `M ${cx - sh} ${base}`,
+    `C ${cx - sh} ${236 - o * 0.3} ${cx - neck - 30} ${222 - o * 0.4} ${cx - neck} ${chin - 6}`,
+    `C ${cx - hw * 0.9} ${cy + hh * 0.55} ${cx - hw} ${cy + hh * 0.1} ${cx - hw} ${cy - hh * 0.15}`,
+    `C ${cx - hw} ${top + hh * 0.18} ${cx - hw * 0.55} ${top} ${cx} ${top}`,
+    `C ${cx + hw * 0.55} ${top} ${cx + hw} ${top + hh * 0.18} ${cx + hw} ${cy - hh * 0.15}`,
+    `C ${cx + hw} ${cy + hh * 0.1} ${cx + hw * 0.9} ${cy + hh * 0.55} ${cx + neck} ${chin - 6}`,
+    `C ${cx + neck + 30} ${222 - o * 0.4} ${cx + sh} ${236 - o * 0.3} ${cx + sh} ${base}`,
+  ].join(' ');
+};
+const avatarCls = ['size-9 rounded-full ring-2 ring-bg'];
 ---
 {
   photoOnly && !hasPhoto ? null : size === 'avatar' ? (
     hasPhoto ? (
-      <img src={src} alt="" width={dim} height={dim} loading={eager ? 'eager' : 'lazy'} decoding="async" class:list={[...avatarCls, 'object-cover', cls]} />
+      <img src={src} alt="" width="36" height="36" loading={eager ? 'eager' : 'lazy'} decoding="async" class:list={[...avatarCls, 'object-cover', cls]} />
     ) : (
-      <span aria-hidden="true" class:list={[...avatarCls, 'grid place-items-center font-mono font-medium', dark ? 'bg-mist text-obsidian' : 'bg-ink text-paper', cls]}>{initials}</span>
+      <span aria-hidden="true" class:list={[...avatarCls, 'grid place-items-center bg-surface font-mono text-[0.6rem] text-text-2', cls]}>{initials}</span>
     )
   ) : hasPhoto ? (
-    <img src={src} alt={alt} width="720" height="840" loading={eager ? 'eager' : 'lazy'} decoding="async" class:list={['aspect-[6/7] w-full bg-paper-2 object-cover grayscale-[15%]', cls]} />
+    <img src={src} alt={alt} width="720" height="840" loading={eager ? 'eager' : 'lazy'} decoding="async" class:list={['aspect-[6/7] w-full rounded-[var(--radius-md)] bg-surface object-cover', cls]} />
   ) : (
-    <div role="img" aria-label={`${alt} (photo coming soon)`} class:list={['relative grid aspect-[6/7] w-full place-items-center bg-paper-2', cls]}>
-      <span class="numeral text-[3.2rem] text-[#7a7e88] italic sm:text-[4.2rem]">{initials}</span>
+    <div role="img" aria-label={`${alt} (line drawing, photo coming soon)`} class:list={['relative aspect-[6/7] w-full overflow-hidden rounded-[var(--radius-md)] border border-line bg-bg-2', cls]}>
+      <svg viewBox="0 0 240 280" class="absolute inset-0 h-full w-full" aria-hidden="true" preserveAspectRatio="xMidYMax slice">
+        <g fill="none" stroke-linecap="round">
+          {rings.map((o, i) => (
+            <path d={bust(o)} stroke={i === 0 ? 'var(--color-text)' : 'var(--color-line-2)'} stroke-width={i === 0 ? 1.5 : 1} />
+          ))}
+        </g>
+        <rect x={cx - 4} y={cy - 4} width="8" height="8" rx="1.5" fill="var(--color-ok)" />
+      </svg>
+      <span class="absolute top-4 left-4 font-mono text-[0.72rem] text-text-2">{initials}</span>
     </div>
   )
 }

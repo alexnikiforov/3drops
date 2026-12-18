@@ -25,15 +25,15 @@ export function homeSchema() {
     image: `${site.url}/og.png`,
     email: site.email,
     description: site.description,
-    slogan: 'Ship AI-enabled workflows and modernize legacy systems in 6 weeks, not 12 months.',
+    slogan: site.tagline,
     address: { '@type': 'PostalAddress', addressLocality: 'Kyiv', addressCountry: 'UA' },
     areaServed: site.areaServed,
-    knowsAbout: ['Legacy system modernization', 'AI workflow integration', 'Regulated MVP development', 'FinTech', 'Lending platforms', 'KYC/AML', 'Core banking', 'Product ownership', 'Enterprise architecture'],
+    knowsAbout: ['Workflow automation', 'AI workflow integration', 'Legacy system modernization', 'Regulated fintech', 'Lending platforms', 'KYC/AML', 'Core banking', 'Product ownership', 'Enterprise architecture'],
     founder: principals.map((p) => ({ '@id': `${site.url}/#${p.id}` })),
     sameAs: [site.linkedinCompany],
     hasOfferCatalog: {
       '@type': 'OfferCatalog',
-      name: 'Productized Sprints',
+      name: 'Fixed-scope engagements',
       itemListElement: sprints.map((s) => ({ '@type': 'Offer', itemOffered: { '@id': `${site.url}/#sprint-${s.index}` } })),
     },
   };

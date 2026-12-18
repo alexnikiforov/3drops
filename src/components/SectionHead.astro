@@ -1,18 +1,17 @@
 ---
-// Section opening used across the home page: an ink rule, the §-mark in the margin column, then the heading.
+// Section opening: a node-marked kicker, then the heading and an optional lede.
 interface Props {
-  n: string;
   label: string;
   titleId: string;
-  dark?: boolean;
+  sheet?: boolean;
   class?: string;
 }
-const { n, label, titleId, dark = false, class: cls = '' } = Astro.props;
+const { label, titleId, sheet = false, class: cls = '' } = Astro.props;
 ---
-<div class:list={['grid gap-5 border-t pt-5 lg:grid-cols-[14rem_minmax(0,1fr)] lg:gap-10', dark ? 'border-mist/30' : 'border-ink', cls]}>
-  <p class="mark"><b>§{n}</b>{label}</p>
+<div class:list={['reveal grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:items-end lg:gap-16', cls]}>
   <div>
-    <h2 id={titleId} class:list={['h2 max-w-[22ch]', dark && 'text-white']}><slot name="title" /></h2>
-    <slot />
+    <p class="kicker">{label}</p>
+    <h2 id={titleId} class:list={['h2 mt-5 max-w-[18ch]', sheet ? 'text-ink' : 'text-text']}><slot name="title" /></h2>
   </div>
+  <div class="lg:pb-2"><slot /></div>
 </div>

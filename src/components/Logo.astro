@@ -1,12 +1,15 @@
 ---
-interface Props { class?: string; dark?: boolean }
-const { class: cls = '', dark = false } = Astro.props;
+// Three drops on one route: two nodes in line, the third verified.
+interface Props { class?: string; ink?: boolean }
+const { class: cls = '', ink = false } = Astro.props;
+const c = ink ? '#101312' : '#ECEFF0';
 ---
-<span class:list={['inline-flex items-center gap-2.5 font-display text-[1.4rem] font-semibold tracking-[-0.025em]', cls]}>
-  <svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true">
-    <circle cx="5" cy="11" r="3.4" fill={dark ? '#F3F4F6' : '#141619'} />
-    <circle cx="11" cy="11" r="3.4" fill={dark ? '#F3F4F6' : '#141619'} opacity="0.55" />
-    <circle cx="17" cy="11" r="3.4" fill={dark ? '#93B4FF' : '#1E40AF'} />
+<span class:list={['inline-flex items-center gap-2.5 font-display text-[1.35rem] font-bold tracking-[-0.03em]', cls]} style="font-stretch: 92%">
+  <svg width="26" height="14" viewBox="0 0 26 14" aria-hidden="true">
+    <path d="M3 7h20" stroke={c} stroke-width="1.5" />
+    <rect x="0" y="4" width="6" height="6" rx="1.5" fill={c} />
+    <rect x="10" y="4" width="6" height="6" rx="1.5" fill={ink ? '#ECEEEA' : '#101312'} stroke={c} stroke-width="1.5" />
+    <rect x="20" y="4" width="6" height="6" rx="1.5" fill={ink ? '#157A4F' : '#3DDC97'} />
   </svg>
   3drops
 </span>

@@ -1,0 +1,86 @@
+---
+// The re-route diagram. Rendered in its tangled state; /src/scripts/route.ts scrubs it with scroll.
+import { buildRoute, pathD, type Layout } from '../lib/route';
+
+interface Props { layout: Layout; class?: string; static?: boolean }
+const { layout, class: cls = '', static: isStatic = false } = Astro.props;
+const r = buildRoute(layout);
+const fs = layout === 'wide' ? 14 : 15;
+const tagFs = layout === 'wide' ? 12.5 : 13;
+const len = Math.hypot(r.mainEnd[0] - r.mainStart[0], r.mainEnd[1] - r.mainStart[1]);
+const data = JSON.stringify({
+  e: r.edges.map((e) => [e.a, e.b, e.kind === 'chaos' ? 1 : 0]),
+  n: r.nodes.map((n) => [n.a, n.b]),
+  s: r.mainStart,
+  t: r.mainEnd,
+});
+const s = (p: number[]) => (isStatic ? p : p);
+---
+<svg
+  viewBox={`0 0 ${r.w} ${r.h}`}
+  class:list={['route block h-full w-full overflow-visible', isStatic && 'is-routed', cls]}
+  data-route={isStatic ? undefined : layout}
+  data-points={isStatic ? undefined : data}
+  aria-hidden="true"
+  focusable="false"
+  font-family="'Martian Mono Variable', ui-monospace, monospace"
+>
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    {r.edges.map((e) => (
+      <path
+        d={pathD(isStatic ? e.b : s(e.a))}
+        class:list={['edge', `edge-${e.kind}`]}
+        stroke-width={e.kind === 'main' ? 2 : e.kind === 'feed' ? 1.5 : 1.25}
+        opacity={isStatic && e.kind === 'chaos' ? 0 : undefined}
+      />
+    ))}
+    <line
+      class="trace"
+      x1={r.mainStart[0]} y1={r.mainStart[1]} x2={r.mainEnd[0]} y2={r.mainEnd[1]}
+      stroke-width="3"
+      pathLength="1"
+      stroke-dasharray="1 1"
+      stroke-dashoffset={isStatic ? 0 : 1}
+      data-len={len}
+    />
+  </g>
+
+  {r.nodes.map((n) => {
+    const [x, y] = isStatic ? n.b : n.a;
+    const station = n.kind === 'station';
+    const trace = n.time ? (n.ok ? `${n.time} ${n.ok}` : n.time) : '';
+    return (
+      <g class:list={['node', `node-${n.kind}`, n.fault && 'has-fault']} transform={`translate(${x} ${y})`}>
+        <rect x={station ? -6 : -5} y={station ? -6 : -5} width={station ? 12 : 10} height={station ? 12 : 10} rx="2" class="node-box" />
+        <text x={n.lx} y={n.ly} text-anchor={n.anchor} font-size={fs} class="node-label">{n.label}</text>
+        {n.fault && (
+          <text x={station ? n.tx : n.lx} y={station ? n.ty : 26} text-anchor={station ? n.tanchor : n.anchor} font-size={tagFs} class="tag-fault" opacity={isStatic ? 0 : undefined}>{n.fault}</text>
+        )}
+        {!station && n.ok && (
+          <text x={n.lx} y={26} text-anchor={n.anchor} font-size={tagFs} class="tag-ok" opacity={isStatic ? 1 : 0}>{n.ok}</text>
+        )}
+        {station && (
+          <text x={n.tx} y={n.ty} text-anchor={n.tanchor} font-size={tagFs} class="tag-trace" opacity={isStatic ? 1 : 0}>{trace}</text>
+        )}
+      </g>
+    );
+  })}
+
+  <rect class="token" x="-7" y="-7" width="14" height="14" rx="3" transform={`translate(${isStatic ? r.mainEnd.join(' ') : r.mainStart.join(' ')})`} opacity={isStatic ? 1 : 0} />
+</svg>
+
+<style>
+  .route .edge { stroke: var(--color-text-3); opacity: 0.55; }
+  .route .edge-chaos { stroke: var(--color-text-3); opacity: 0.35; }
+  .route .trace { stroke: var(--color-ok); }
+  .route .node-box { fill: var(--color-bg); stroke: var(--color-text-2); stroke-width: 1.5; }
+  .route .node-station .node-box { fill: var(--color-text); stroke: none; }
+  .route .has-fault .node-box { stroke: var(--color-fault); fill: var(--color-bg); stroke-width: 2; }
+  .route .node-label { fill: var(--color-text); }
+  .route .node-source .node-label { fill: var(--color-text-2); }
+  .route .tag-fault { fill: var(--color-fault); }
+  .route .tag-ok, .route .tag-trace { fill: var(--color-ok); }
+  .route .token { fill: var(--color-ok); }
+  .route.is-routed .has-fault .node-box { stroke: var(--color-ok); }
+  .route.is-routed .node-station.has-fault .node-box { fill: var(--color-ok); stroke: none; }
+</style>

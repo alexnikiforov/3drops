@@ -5,84 +5,81 @@ import Portrait from '../components/Portrait.astro';
 import { site, principals, objectives, budgets, sprints } from '../data/site';
 
 const steps = [
-  { t: '25 minutes, both principals', d: 'Oleksandr (product) and Andriy (architecture) join together. You get both perspectives in one call.' },
-  { t: 'Your context, not our deck', d: 'You walk us through the bottleneck, the system around it, and the constraints: compliance, data, team, timeline.' },
-  { t: 'An honest assessment', d: 'We tell you on the call whether a 2-week Blueprint makes sense, what it would cover, and what it would cost. If it doesn’t fit, we say so.' },
-  { t: 'No sales pressure', d: 'No follow-up sequences. If you want a proposal, you get a fixed quote in writing within 48 hours.' },
+  { t: '25 minutes, both principals', d: 'Oleksandr (product) and Andriy (architecture) join together, so you get both views in one call.' },
+  { t: 'Bring one workflow', d: 'Walk us through the process your team works around: where documents come in, who re-keys what, where decisions get made and what the core can’t do.' },
+  { t: 'An honest assessment', d: 'We tell you on the call whether a 2-week Blueprint makes sense, which number it would target, and what it would cost. If it doesn’t fit, we say so.' },
+  { t: 'No sales sequence', d: 'No automated follow-ups. If you want a proposal, you get a fixed quote in writing within 48 hours.' },
 ];
 
 const tierNames = Object.fromEntries(sprints.map((s) => [s.index, s.name]));
 ---
 
 <Base
-  title="Book a 25-Min Fit Call · 3drops"
-  description="Book a 25-minute fit call with Oleksandr Nikiforov and Andriy Zherdiy. An honest product and architecture assessment of whether a 2-week Blueprint Sprint makes sense."
+  title="Book a 25-min fit call · 3drops"
+  description="Book a 25-minute fit call with Oleksandr Nikiforov and Andriy Zherdiy. Bring one workflow and get an honest product and architecture view of whether a 2-week Blueprint makes sense."
   path="/book"
 >
   <header class="border-b border-line">
     <div class="wrap flex h-16 items-center justify-between md:h-[4.5rem]">
       <a href="/" aria-label="3drops home"><Logo /></a>
-      <a href="/" class="text-[0.92rem] text-ink-2 hover:text-ink">← Back to site</a>
+      <a href="/" class="text-[0.92rem] text-text-2 hover:text-text">Back to site</a>
     </div>
   </header>
 
   <main id="main" class="wrap grid gap-10 py-10 md:py-14 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:gap-14 lg:py-16">
     <!-- Left: what to expect -->
     <section aria-labelledby="book-title" class="lg:sticky lg:top-10 lg:self-start">
-      <p class="mark">Fit call · 25 min · Video</p>
-      <h1 id="book-title" class="mt-4 text-[2.4rem] leading-[1.04] sm:text-[3.1rem]">
-        Let’s see if a <em class="text-accent">Blueprint</em> makes sense.
+      <p class="kicker kicker-ok">Fit call · 25 min · Video</p>
+      <h1 id="book-title" class="mt-5 text-[2.6rem] leading-[0.98] font-bold tracking-[-0.035em] sm:text-[3.4rem]">
+        Bring one workflow. We’ll tell you if a <span class="text-ok">Blueprint</span> makes sense.
       </h1>
-      <p id="tier-context" class="mt-5 hidden rounded-[var(--radius-sm)] border border-accent/25 bg-accent-soft px-4 py-3 text-[0.92rem] text-ink" data-tiers={JSON.stringify(tierNames)}></p>
+      <p id="tier-context" class="mt-5 hidden rounded-[var(--radius-sm)] border border-ok/40 bg-ok/10 px-4 py-3 text-[0.92rem] text-text" data-tiers={JSON.stringify(tierNames)}></p>
 
-      <div class="mt-7 flex items-center gap-3 text-[0.93rem] text-ink-2">
+      <div class="mt-7 flex items-center gap-3 text-[0.93rem] text-text-2">
         <span class="flex -space-x-2 empty:hidden">
           {principals.map((p) => <Portrait size="avatar" src={p.photo} initials={p.initials} alt="" eager photoOnly />)}
         </span>
-        <p>With <strong class="font-medium text-ink">Oleksandr Nikiforov</strong> &amp; <strong class="font-medium text-ink">Andriy Zherdiy</strong></p>
+        <p>With <strong class="font-medium text-text">Oleksandr Nikiforov</strong> and <strong class="font-medium text-text">Andriy Zherdiy</strong></p>
       </div>
 
-      <ol class="mt-8 flex flex-col border-t border-ink">
+      <ol class="mt-8 flex flex-col border-t border-line">
         {steps.map((s, i) => (
           <li class="grid grid-cols-[2.75rem_1fr] gap-3 border-b border-line py-5">
-            <span class="numeral text-[2rem] text-ink-3" aria-hidden="true">{i + 1}</span>
+            <span class="pt-1 font-mono text-[0.8rem] text-ok" aria-hidden="true">0{i + 1}</span>
             <div>
-              <h2 class="text-[1.3rem] leading-tight">{s.t}</h2>
-              <p class="mt-1 text-[0.95rem] leading-relaxed text-ink-2">{s.d}</p>
+              <h2 class="text-[1.25rem] leading-tight font-semibold tracking-[-0.015em]">{s.t}</h2>
+              <p class="mt-1 text-[0.95rem] leading-relaxed text-text-2">{s.d}</p>
             </div>
           </li>
         ))}
       </ol>
 
-      <p class="mt-8 text-[0.9rem] text-ink-2">
+      <p class="mt-8 text-[0.9rem] text-text-2">
         Can’t find a time that works across time zones? Email <a class="link" href={`mailto:${site.email}?subject=Fit%20call`}>{site.email}</a> and we’ll open a slot.
       </p>
     </section>
 
     <!-- Right: Cal.com -->
-    <section aria-labelledby="cal-title" class="overflow-hidden rounded-[var(--radius-sm)] border border-line bg-surface">
-      <div class="flex flex-wrap items-center justify-between gap-2 border-b border-line px-5 py-4 md:px-6">
-        <h2 id="cal-title" class="text-[1.25rem]">Pick a time</h2>
-        <p class="label">Invites go to both principals</p>
+    <section aria-labelledby="cal-title" class="on-sheet overflow-hidden rounded-[var(--radius-md)] bg-sheet text-ink">
+      <div class="flex flex-wrap items-center justify-between gap-2 border-b border-sheet-line px-5 py-4 md:px-6">
+        <h2 id="cal-title" class="text-[1.25rem] font-semibold">Pick a time</h2>
+        <p class="font-mono text-[0.75rem] text-ink-2">Invites go to both principals</p>
       </div>
 
       <div id="cal-inline" class="relative min-h-[640px] w-full" data-cal-link={site.calLink} data-cal-origin={site.calOrigin}>
         <div id="cal-loading" class="absolute inset-0 grid place-items-center p-8 text-center">
-          <div>
-            <span class="mx-auto block size-8 animate-spin rounded-full border-2 border-line border-t-accent motion-reduce:animate-none" aria-hidden="true"></span>
-            <p class="mt-4 text-[0.92rem] text-ink-2">Loading the calendar…</p>
-          </div>
+          <p class="text-[0.92rem] text-ink-2">Loading the calendar…</p>
         </div>
         <noscript>
           <div class="p-8 text-center">
-            <a class="btn btn-primary" href={`https://cal.com/${site.calLink}`}>Open the booking page</a>
+            <a class="btn btn-ink" href={`https://cal.com/${site.calLink}`}>Open the booking page</a>
           </div>
         </noscript>
       </div>
 
-      <div class="border-t border-line bg-paper/60 px-5 py-4 text-[0.85rem] text-ink-2 md:px-6">
+      <div class="border-t border-sheet-line px-5 py-4 text-[0.85rem] text-ink-2 md:px-6">
         <p>
-          Three short questions during booking help us prepare: <strong class="font-medium text-ink">work email &amp; company URL</strong>,
+          Three short questions during booking help us prepare: <strong class="font-medium text-ink">work email and company URL</strong>,
           <strong class="font-medium text-ink">primary objective</strong> ({objectives.join(' / ')}) and
           <strong class="font-medium text-ink">estimated budget</strong> ({budgets.join(' / ')}).
         </p>
@@ -91,9 +88,9 @@ const tierNames = Object.fromEntries(sprints.map((s) => [s.index, s.name]));
   </main>
 
   <footer class="border-t border-line">
-    <div class="wrap flex flex-wrap justify-between gap-3 py-6 text-[0.85rem] text-ink-2">
+    <div class="wrap flex flex-wrap justify-between gap-3 py-6 text-[0.85rem] text-text-2">
       <p>© 2026 {site.name}</p>
-      <p><a class="hover:text-ink" href="/privacy">Privacy Policy</a> · <a class="hover:text-ink" href="/terms">Terms</a></p>
+      <p><a class="hover:text-text" href="/privacy">Privacy Policy</a> · <a class="hover:text-text" href="/terms">Terms</a></p>
     </div>
   </footer>
 </Base>
@@ -102,8 +99,8 @@ const tierNames = Object.fromEntries(sprints.map((s) => [s.index, s.name]));
   import { track } from '../lib/track';
 
   const OBJECTIVE_BY_TIER: Record<string, string> = {
-    '01': 'AI Workflow Integration',
-    '02': '0→1 Regulated MVP',
+    '01': 'Re-route a workflow',
+    '02': 'AI step in a workflow',
     '03': 'Advisory',
   };
 
@@ -169,7 +166,7 @@ const tierNames = Object.fromEntries(sprints.map((s) => [s.index, s.name]));
       theme: 'light',
       hideEventTypeDetails: true,
       layout: 'month_view',
-      cssVarsPerTheme: { light: { 'cal-brand': '#1E40AF' } },
+      cssVarsPerTheme: { light: { 'cal-brand': '#101312' } },
     });
 
     let completed = false;
@@ -188,7 +185,7 @@ const tierNames = Object.fromEntries(sprints.map((s) => [s.index, s.name]));
     setTimeout(() => {
       const loader = document.getElementById('cal-loading');
       if (loader) {
-        loader.innerHTML = `<div><p class="text-[0.95rem] text-ink-2">The calendar is taking a while to load.</p><a class="btn btn-primary mt-5" data-cta="cal-fallback" href="https://cal.com/${calLink}${tier ? `?notes=${encodeURIComponent('Interested in: ' + (tierNames[tier] ?? ''))}` : ''}">Open the booking page</a></div>`;
+        loader.innerHTML = `<div><p class="text-[0.95rem] text-ink-2">The calendar is taking a while to load.</p><a class="btn btn-ink mt-5" data-cta="cal-fallback" href="https://cal.com/${calLink}${tier ? `?notes=${encodeURIComponent('Interested in: ' + (tierNames[tier] ?? ''))}` : ''}">Open the booking page</a></div>`;
       }
     }, 12000);
   }

@@ -45,7 +45,7 @@ The "1 sprint slot open for …" line defaults to next month at build time. Set 
    - `/book?tier=01|02|03` pre-fills `objective` and `notes`.
 3. **Webhook.** In Cal.com → Settings → Developer → Webhooks, add `https://3drops.agency/api/cal-webhook`, trigger *Booking Created*, with a secret, and set `CAL_WEBHOOK_SECRET` to the same value.
 4. **Env vars** (Cloudflare Pages → Settings → Variables): see `.env.example`. Resend needs a verified sending domain for `NOTIFY_FROM`.
-5. **Analytics.** Add `3drops.agency` in Plausible. Custom events to create as goals: `CTA Click` (prop `cta`), `Diagram Toggle` (prop `state`), `Case Open`, `Booking View`, `Booking Completed` (prop `tier`). Set `site.plausibleDomain = null` to disable.
+5. **Analytics.** Umami Cloud, website ID in `site.umamiWebsiteId` (set to `null` to disable). Custom events show up under Events: `CTA Click` (prop `cta`), `Case Open`, `Booking View`, `Booking Completed` (prop `tier`).
 6. **Email.** Make sure `hello@3drops.agency` exists.
 
 ## Deploy (Cloudflare Pages)

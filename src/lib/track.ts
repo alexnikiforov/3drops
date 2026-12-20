@@ -1,17 +1,15 @@
-// Privacy-first event tracking (Plausible and Umami custom events). No cookies, no PII.
+// Privacy-first event tracking (Umami custom events). No cookies, no PII.
 
 type Props = Record<string, string | number | boolean>;
 
 declare global {
   interface Window {
-    plausible?: (event: string, options?: { props?: Props; callback?: () => void }) => void;
     umami?: { track: (event: string, data?: Props) => void };
   }
 }
 
 export function track(event: string, props?: Props) {
   try {
-    window.plausible?.(event, props ? { props } : undefined);
     window.umami?.track(event, props);
   } catch {
     /* analytics must never break the page */

@@ -55,14 +55,6 @@ const ogImage = new URL('/og.png', site.url).toString();
 
     {jsonLd.map((block) => <script type="application/ld+json" set:html={JSON.stringify(block)} />)}
 
-    {
-      site.plausibleDomain && (
-        <>
-          <script is:inline defer data-domain={site.plausibleDomain} src="https://plausible.io/js/script.tagged-events.outbound-links.js" />
-          <script is:inline>window.plausible = window.plausible || function () { (window.plausible.q = window.plausible.q || []).push(arguments); };</script>
-        </>
-      )
-    }
     {site.umamiWebsiteId && <script is:inline defer src="https://cloud.umami.is/script.js" data-website-id={site.umamiWebsiteId} />}
   </head>
   <body>

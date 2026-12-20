@@ -20,9 +20,7 @@ export const site = {
   calLink: '3drops/30min',
   calOrigin: 'https://app.cal.com',
   callLength: '30-min',
-  // Plausible: set to null to disable analytics.
-  plausibleDomain: '3drops.agency' as string | null,
-  // Umami Cloud: set to null to disable.
+  // Umami Cloud analytics: set to null to disable.
   umamiWebsiteId: 'b3b381db-848c-42f5-bae0-c0bdb46449c0' as string | null,
   linkedinCompany: 'https://www.linkedin.com/company/3dropsagency/',
 };

@@ -1,6 +1,8 @@
-// Build-time geometry for the hero "re-route" diagram.
-// Every edge is three cubic segments in both states (tangled and routed),
-// so the client can interpolate control points one to one.
+// Build-time geometry for the hero workflow diagram.
+// State A is the as-is process: mostly orderly, with a few familiar seams
+// (manual intake, re-keying, a core without an API, approvals in chat, no audit log).
+// State B is the same process re-routed onto one path.
+// Every edge is three cubic segments in both states, so the client can interpolate one to one.
 
 export type Layout = 'wide' | 'tall';
 type P = [number, number];
@@ -15,24 +17,27 @@ interface Cfg {
   stations: number[];
   sources: number[];
   vertical: boolean;
-  cols: number;
-  rows: number;
-  jitter: [number, number];
-  seed: number;
+  /** As-is cross-axis offsets per station: small misalignments and the review detour. */
+  drift: number[];
+  stub: number;
 }
 
 const CFG: Record<Layout, Cfg> = {
   wide: {
-    w: 880, h: 580, srcU: 60, bendA: 128, bendB: 248, mainV: 300,
+    w: 880, h: 500, srcU: 60, bendA: 176, bendB: 282, mainV: 250,
     stations: [320, 420, 520, 620, 720, 820],
-    sources: [74, 164, 254, 346, 436, 526],
-    vertical: false, cols: 4, rows: 3, jitter: [46, 34], seed: 7,
+    sources: [100, 200, 300, 400],
+    vertical: false,
+    drift: [0, 8, -6, 104, 6, 0],
+    stub: 150,
   },
   tall: {
-    w: 360, h: 480, srcU: 50, bendA: 92, bendB: 168, mainV: 180,
-    stations: [200, 248, 296, 344, 392, 440],
+    w: 360, h: 500, srcU: 60, bendA: 96, bendB: 170, mainV: 180,
+    stations: [210, 258, 306, 354, 402, 450],
     sources: [46, 136, 226, 316],
-    vertical: true, cols: 2, rows: 5, jitter: [26, 22], seed: 11,
+    vertical: true,
+    drift: [0, 12, -10, -78, 8, 0],
+    stub: 104,
   },
 };
 
@@ -41,8 +46,6 @@ const SOURCES = [
   { id: 'sheet', label: 'Spreadsheet', short: 'Sheets', fault: 're-keyed', ok: 'synced' },
   { id: 'core', label: 'Core (.NET)', short: 'Core', fault: 'no API', ok: 'connected' },
   { id: 'portal', label: 'Client portal', short: 'Portal', fault: '', ok: '' },
-  { id: 'kyc', label: 'KYC vendor', short: 'KYC', fault: '', ok: '' },
-  { id: 'crm', label: 'CRM', short: 'CRM', fault: '', ok: '' },
 ];
 
 const STATIONS = [
@@ -52,21 +55,6 @@ const STATIONS = [
   { id: 'review', label: 'Human review', fault: 'in chat', ok: 'signed' },
   { id: 'decision', label: 'Decision', fault: '', ok: '' },
   { id: 'audit', label: 'Audit log', fault: 'missing', ok: 'complete' },
-];
-
-const CHAOS: [string, string][] = [
-  ['email', 'review'],
-  ['sheet', 'decision'],
-  ['review', 'intake'],
-  ['core', 'check'],
-  ['decision', 'extract'],
-  ['audit', 'intake'],
-  ['portal', 'review'],
-  ['kyc', 'decision'],
-  ['crm', 'check'],
-  ['sheet', 'audit'],
-  ['email', 'extract'],
-  ['core', 'review'],
 ];
 
 export const TIMES = ['09:12:04', '09:12:19', '09:12:21', '09:31:47', '09:31:52', '09:31:52'];
@@ -90,132 +78,75 @@ export interface RouteNode {
 
 export interface RouteEdge {
   id: string;
-  kind: 'feed' | 'main' | 'chaos';
-  from: string;
-  to: string;
+  kind: 'feed' | 'main';
+  /** Drawn dashed in the as-is state: a manual or missing link. */
+  dash: boolean;
   a: number[];
   b: number[];
 }
 
-function rng(seed: number) {
-  let s = seed >>> 0;
-  return () => {
-    s = (s + 0x6d2b79f5) >>> 0;
-    let t = s;
-    t = Math.imul(t ^ (t >>> 15), t | 1);
-    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
-    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
-  };
-}
-
 const lerp = (p: P, q: P, k: number): P => [p[0] + (q[0] - p[0]) * k, p[1] + (q[1] - p[1]) * k];
 const straight = (p: P, q: P): P[] => [lerp(p, q, 1 / 3), lerp(p, q, 2 / 3), q];
+const poly = (a: P, b: P, c: P, d: P): P[] => [a, ...straight(a, b), ...straight(b, c), ...straight(c, d)];
 
 export function buildRoute(layout: Layout) {
   const c = CFG[layout];
   const at = (u: number, v: number): P => (c.vertical ? [v, u] : [u, v]);
-  const rand = rng(c.seed);
-
-  const srcDefs = SOURCES.slice(0, c.sources.length);
-
-  // Tangled positions: a shuffled, jittered grid so labels stay legible.
-  const cells: P[] = [];
-  const cw = c.w / c.cols;
-  const ch = c.h / c.rows;
-  for (let r = 0; r < c.rows; r++) for (let k = 0; k < c.cols; k++) cells.push([cw * (k + 0.5), ch * (r + 0.5)]);
-  for (let i = cells.length - 1; i > 0; i--) {
-    const j = Math.floor(rand() * (i + 1));
-    [cells[i], cells[j]] = [cells[j], cells[i]];
-  }
-  const jit = (p: P): P => [p[0] + (rand() * 2 - 1) * c.jitter[0], p[1] + (rand() * 2 - 1) * c.jitter[1]];
 
   const nodes: RouteNode[] = [];
-  srcDefs.forEach((s, i) => {
-    const b = at(c.srcU, c.sources[i]);
+  SOURCES.forEach((s, i) => {
+    const p = at(c.srcU, c.sources[i]);
     nodes.push({
       id: s.id, kind: 'source', label: c.vertical ? s.short : s.label, fault: s.fault, ok: s.ok,
-      a: jit(cells[nodes.length]), b,
-      lx: c.vertical ? 0 : -6, ly: -16, anchor: c.vertical ? 'middle' : 'start',
-      tx: 0, ty: 0, tanchor: 'start',
+      a: p, b: p,
+      lx: c.vertical ? 0 : -6, ly: c.vertical ? -34 : -16, anchor: c.vertical ? 'middle' : 'start',
+      tx: c.vertical ? 0 : -6, ty: c.vertical ? -14 : 26, tanchor: c.vertical ? 'middle' : 'start',
     });
   });
   STATIONS.forEach((s, i) => {
-    const b = at(c.stations[i], c.mainV);
     const above = i % 2 === 0;
     nodes.push({
       id: s.id, kind: 'station', label: s.label, fault: s.fault, ok: s.ok,
-      a: jit(cells[nodes.length]), b,
+      a: at(c.stations[i], c.mainV + c.drift[i]), b: at(c.stations[i], c.mainV),
       lx: c.vertical ? 20 : 0, ly: c.vertical ? 4 : above ? -18 : 28, anchor: c.vertical ? 'start' : 'middle',
       tx: c.vertical ? -20 : 0, ty: c.vertical ? 4 : above ? -36 : 46, tanchor: c.vertical ? 'end' : 'middle',
       time: TIMES[i],
     });
   });
 
-  const byId = Object.fromEntries(nodes.map((n) => [n.id, n]));
-  const stationIndex = (id: string) => STATIONS.findIndex((s) => s.id === id);
-  const sourceIndex = (id: string) => srcDefs.findIndex((s) => s.id === id);
-
-  const routed = (from: string, to: string, off = 0): P[] => {
-    const tU = c.stations[stationIndex(to)];
-    const si = sourceIndex(from);
-    if (si >= 0) {
-      const sv = c.sources[si];
-      const p0 = at(c.srcU, sv);
-      const p1 = at(c.bendA, sv);
-      const p2 = at(c.bendB, c.mainV + off);
-      const mid = (c.bendA + c.bendB) / 2;
-      return [p0, ...straight(p0, p1), at(mid, sv), at(mid, c.mainV + off), p2, ...straight(p2, at(tU, c.mainV))];
-    }
-    const fU = c.stations[stationIndex(from)];
-    const p0 = at(fU, c.mainV);
-    const p3 = at(tU, c.mainV);
-    const q1 = lerp(p0, p3, 1 / 3);
-    const q2 = lerp(p0, p3, 2 / 3);
-    return [p0, ...straight(p0, q1), ...straight(q1, q2), ...straight(q2, p3)];
-  };
-
-  const tangled = (from: string, to: string): P[] => {
-    const A = byId[from].a;
-    const B = byId[to].a;
-    const pad = 30;
-    const way = (): P => [pad + rand() * (c.w - pad * 2), pad + rand() * (c.h - pad * 2)];
-    const W1 = way();
-    const W2 = way();
-    const handle = (): P => {
-      const ang = rand() * Math.PI * 2;
-      const len = (c.vertical ? 50 : 80) + rand() * (c.vertical ? 70 : 120);
-      return [Math.cos(ang) * len, Math.sin(ang) * len];
-    };
-    const pts = [A, W1, W2, B];
-    const hs = pts.map(handle);
-    const out: P[] = [A];
-    for (let k = 0; k < 3; k++) {
-      const p = pts[k];
-      const q = pts[k + 1];
-      out.push([p[0] + hs[k][0], p[1] + hs[k][1]], [q[0] - hs[k + 1][0], q[1] - hs[k + 1][1]], q);
-    }
-    return out;
-  };
-
   const flat = (pts: P[]) => pts.flatMap((p) => [Math.round(p[0] * 10) / 10, Math.round(p[1] * 10) / 10]);
+  const intakeU = c.stations[0];
+
+  const feed = (sv: number, off: number): P[] => {
+    const p0 = at(c.srcU, sv);
+    const p1 = at(c.bendA, sv);
+    const p2 = at(c.bendB, c.mainV + off);
+    const mid = (c.bendA + c.bendB) / 2;
+    return [p0, ...straight(p0, p1), at(mid, sv), at(mid, c.mainV + off), p2, ...straight(p2, at(intakeU, c.mainV))];
+  };
 
   const edges: RouteEdge[] = [];
-  srcDefs.forEach((s, i) => {
-    const off = (i - (srcDefs.length - 1) / 2) * 2.2;
-    edges.push({ id: `feed-${s.id}`, kind: 'feed', from: s.id, to: 'intake', a: flat(tangled(s.id, 'intake')), b: flat(routed(s.id, 'intake', off)) });
-  });
-  for (let i = 0; i < STATIONS.length - 1; i++) {
-    const f = STATIONS[i].id;
-    const t = STATIONS[i + 1].id;
-    edges.push({ id: `main-${f}`, kind: 'main', from: f, to: t, a: flat(tangled(f, t)), b: flat(routed(f, t)) });
-  }
-  CHAOS.filter(([f, t]) => byId[f] && byId[t]).forEach(([f, t]) => {
-    edges.push({ id: `chaos-${f}-${t}`, kind: 'chaos', from: f, to: t, a: flat(tangled(f, t)), b: flat(routed(f, t)) });
+  SOURCES.forEach((s, i) => {
+    const sv = c.sources[i];
+    const off = (i - (SOURCES.length - 1) / 2) * 2.2;
+    const b = feed(sv, off);
+    // The core has no API: its link stops short of the process.
+    const a = s.id === 'core'
+      ? poly(at(c.srcU, sv), at(c.srcU + (c.stub - c.srcU) / 3, sv), at(c.srcU + ((c.stub - c.srcU) * 2) / 3, sv), at(c.stub, sv))
+      : b;
+    edges.push({ id: `feed-${s.id}`, kind: 'feed', dash: !!s.fault, a: flat(a), b: flat(b) });
   });
 
-  // Draw order: chaos below, then feeds, then the main route on top.
-  const order = { chaos: 0, feed: 1, main: 2 } as const;
-  edges.sort((x, y) => order[x.kind] - order[y.kind]);
+  for (let i = 0; i < STATIONS.length - 1; i++) {
+    const pu = c.stations[i];
+    const qu = c.stations[i + 1];
+    const pv = c.mainV + c.drift[i];
+    const qv = c.mainV + c.drift[i + 1];
+    const mu = (pu + qu) / 2;
+    const a = poly(at(pu, pv), at(mu, pv), at(mu, qv), at(qu, qv));
+    const b = poly(at(pu, c.mainV), at(mu, c.mainV), at(mu, c.mainV), at(qu, c.mainV));
+    edges.push({ id: `main-${STATIONS[i].id}`, kind: 'main', dash: STATIONS[i + 1].id === 'audit', a: flat(a), b: flat(b) });
+  }
 
   const mainStart = at(c.stations[0], c.mainV);
   const mainEnd = at(c.stations[c.stations.length - 1], c.mainV);

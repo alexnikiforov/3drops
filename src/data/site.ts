@@ -19,7 +19,7 @@ export const site = {
   // Cal.com event: a collective event with both principals as hosts.
   calLink: '3drops/30min',
   calOrigin: 'https://app.cal.com',
-  callLength: '25-min',
+  callLength: '30-min',
   // Plausible: set to null to disable analytics.
   plausibleDomain: '3drops.agency' as string | null,
   linkedinCompany: 'https://www.linkedin.com/company/3dropsagency/',
@@ -35,26 +35,31 @@ export const nav = [
 ];
 
 // Facts about companies our principals worked at. These are the companies' results, not ours.
+// Kept unnamed on purpose: the work, the scale and the outcome, not the logos.
 export const credibility = [
   {
-    label: 'Dynamoney, Sydney',
-    note: 'formerly Grow Finance',
-    text: 'Senior Partner and product lead at an SME lender ranked #1 in the AFR Fast 100 (2021) and top 10 in the FT Asia-Pacific High-Growth ranking (2022 and 2023).',
+    figure: '#1',
+    note: 'SME lending · Australia',
+    label: 'Product lead at the lender that topped the AFR Fast 100',
+    text: 'Senior Partner running product for a lender’s broker portal and lending platform, through #1 in the AFR Fast 100 (2021) and top 10 in the FT Asia-Pacific High-Growth ranking in 2022 and 2023.',
   },
   {
-    label: 'Respaid, Paris',
-    note: 'Y Combinator',
-    text: 'Early product lead on an AI-driven B2B collections product, from concept to first customers.',
+    figure: 'YC',
+    note: 'AI collections · Europe',
+    label: 'An AI agent in a regulated money flow, from zero',
+    text: 'Early product lead on AI-driven B2B debt collection: compliance flows, MVP and first customers. The company went on to Y Combinator and now reports about half of overdue invoices recovered within 20 days.',
   },
   {
-    label: 'Core and internet banking',
-    note: '19+ years',
-    text: 'Architecture for core banking, internet banking and e-signature systems.',
+    figure: '19+',
+    note: 'Years in banking systems',
+    label: 'Internet banking and e-signature, built from scratch',
+    text: 'Architecture across core banking, internet banking and e-signature systems that took paper-heavy bank operations digital.',
   },
   {
-    label: 'Enterprise modernization',
-    note: '.NET and Oracle to AWS',
-    text: 'Legacy logistics and facilities platforms moved to cloud microservices and React micro-frontends.',
+    figure: '.NET→AWS',
+    note: 'Enterprise modernization',
+    label: 'Legacy cores moved to the cloud while the business ran on them',
+    text: '.NET and Oracle platforms rebuilt as cloud microservices and React micro-frontends, so several teams could ship in parallel.',
   },
 ];
 
@@ -111,7 +116,7 @@ export const route = [
 export const principals = [
   {
     id: 'oleksandr',
-    name: 'Oleksandr Nikiforov',
+    name: 'Alex Nikiforov',
     initials: 'ON',
     role: 'Co-Founder, Product Director & Principal Product Owner',
     shortRole: 'Product Director',
@@ -216,7 +221,7 @@ export const cases = [
     challenge: 'A fast-growing SME and asset finance lender had to scale broker operations, KYC/AML and new products, including a business credit card, across web and mobile.',
     execution: 'Worked with the CEO, CPO and CTO on product direction, launched the nationwide broker portal and kept the lending products aligned as the business grew.',
     outcome: 'Dynamoney reports 5-minute submissions for regular broker users. The company was #1 in the AFR Fast 100 (2021) and top 10 in the FT Asia-Pacific High-Growth ranking in 2022 and 2023.',
-    led: 'Oleksandr',
+    led: 'Alex',
   },
   {
     id: 'collections',
@@ -227,7 +232,7 @@ export const cases = [
     challenge: 'SMBs needed a compliant, automated way to recover unpaid invoices without manual follow-ups.',
     execution: 'Owned the early product lifecycle: concept, B2B compliance flows, MVP delivery, validation with first users, and hiring the initial tech team.',
     outcome: 'The product went on to Y Combinator. Respaid publicly reports 50% of invoices collected within 20 days.',
-    led: 'Oleksandr',
+    led: 'Alex',
   },
   {
     id: 'modernization',
@@ -259,7 +264,7 @@ export const turnDown = [
 
 export const continuity = {
   title: 'Based in Kyiv. Built for continuity.',
-  text: 'We have delivered from Kyiv for teams in Sydney, Europe and the US for years without a break. Power and connectivity are redundant. And because every line of code, ticket and document lives in your repositories and cloud from day one, nothing about your project depends on our office.',
+  text: 'We have delivered from Kyiv for teams in Australia, Europe and the US for years without a break. Power and connectivity are redundant. And because every line of code, ticket and document lives in your repositories and cloud from day one, nothing about your project depends on our office.',
 };
 
 export const faq = [

@@ -5,7 +5,7 @@ import Portrait from '../components/Portrait.astro';
 import { site, principals, objectives, budgets, sprints } from '../data/site';
 
 const steps = [
-  { t: '25 minutes, both principals', d: 'Oleksandr (product) and Andriy (architecture) join together, so you get both views in one call.' },
+  { t: '30 minutes, both principals', d: 'Alex (product) and Andriy (architecture) join together, so you get both views in one call.' },
   { t: 'Bring one workflow', d: 'Walk us through the process your team works around: where documents come in, who re-keys what, where decisions get made and what the core can’t do.' },
   { t: 'An honest assessment', d: 'We tell you on the call whether a 2-week Blueprint makes sense, which number it would target, and what it would cost. If it doesn’t fit, we say so.' },
   { t: 'No sales sequence', d: 'No automated follow-ups. If you want a proposal, you get a fixed quote in writing within 48 hours.' },
@@ -15,39 +15,39 @@ const tierNames = Object.fromEntries(sprints.map((s) => [s.index, s.name]));
 ---
 
 <Base
-  title="Book a 25-min fit call · 3drops"
-  description="Book a 25-minute fit call with Oleksandr Nikiforov and Andriy Zherdiy. Bring one workflow and get an honest product and architecture view of whether a 2-week Blueprint makes sense."
+  title="Book a 30-min fit call · 3drops"
+  description="Book a 30-minute fit call with Alex Nikiforov and Andriy Zherdiy. Bring one workflow and get an honest product and architecture view of whether a 2-week Blueprint makes sense."
   path="/book"
 >
   <header class="border-b border-line">
-    <div class="wrap flex h-16 items-center justify-between md:h-[4.5rem]">
+    <div class="wrap flex h-[72px] items-center justify-between md:h-20">
       <a href="/" aria-label="3drops home"><Logo /></a>
-      <a href="/" class="text-[0.92rem] text-text-2 hover:text-text">Back to site</a>
+      <a href="/" class="cta-link"><span class="arr" aria-hidden="true">←</span> Back to site</a>
     </div>
   </header>
 
   <main id="main" class="wrap grid gap-10 py-10 md:py-14 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:gap-14 lg:py-16">
     <!-- Left: what to expect -->
     <section aria-labelledby="book-title" class="lg:sticky lg:top-10 lg:self-start">
-      <p class="kicker kicker-ok">Fit call · 25 min · Video</p>
-      <h1 id="book-title" class="mt-5 text-[2.6rem] leading-[0.98] font-bold tracking-[-0.035em] sm:text-[3.4rem]">
-        Bring one workflow. We’ll tell you if a <span class="text-ok">Blueprint</span> makes sense.
+      <p class="eyebrow"><span class="sq" aria-hidden="true">■</span>Fit call · 30 min · Video</p>
+      <h1 id="book-title" class="mt-6 text-[2.5rem] leading-[1.05] font-semibold tracking-[-0.03em] sm:text-[3.25rem]">
+        Bring one workflow. We’ll tell you if a <span class="text-accent">Blueprint</span> makes sense.
       </h1>
-      <p id="tier-context" class="mt-5 hidden rounded-[var(--radius-sm)] border border-ok/40 bg-ok/10 px-4 py-3 text-[0.92rem] text-text" data-tiers={JSON.stringify(tierNames)}></p>
+      <p id="tier-context" class="mt-6 hidden border border-accent/50 bg-accent/10 px-4 py-3 font-mono text-[0.8125rem] text-text" data-tiers={JSON.stringify(tierNames)}></p>
 
       <div class="mt-7 flex items-center gap-3 text-[0.93rem] text-text-2">
         <span class="flex -space-x-2 empty:hidden">
           {principals.map((p) => <Portrait size="avatar" src={p.photo} initials={p.initials} alt="" eager photoOnly />)}
         </span>
-        <p>With <strong class="font-medium text-text">Oleksandr Nikiforov</strong> and <strong class="font-medium text-text">Andriy Zherdiy</strong></p>
+        <p>With <strong class="font-medium text-text">Alex Nikiforov</strong> and <strong class="font-medium text-text">Andriy Zherdiy</strong></p>
       </div>
 
       <ol class="mt-8 flex flex-col border-t border-line">
         {steps.map((s, i) => (
-          <li class="grid grid-cols-[2.75rem_1fr] gap-3 border-b border-line py-5">
-            <span class="pt-1 font-mono text-[0.8rem] text-ok" aria-hidden="true">0{i + 1}</span>
+          <li class="grid grid-cols-[3.25rem_1fr] gap-3 border-b border-line py-5">
+            <span class="pt-1.5 font-mono text-[0.75rem] tracking-[0.12em] text-accent" aria-hidden="true">[0{i + 1}]</span>
             <div>
-              <h2 class="text-[1.25rem] leading-tight font-semibold tracking-[-0.015em]">{s.t}</h2>
+              <h2 class="text-[1.25rem] leading-tight font-medium tracking-[-0.01em]">{s.t}</h2>
               <p class="mt-1 text-[0.95rem] leading-relaxed text-text-2">{s.d}</p>
             </div>
           </li>
@@ -60,10 +60,10 @@ const tierNames = Object.fromEntries(sprints.map((s) => [s.index, s.name]));
     </section>
 
     <!-- Right: Cal.com -->
-    <section aria-labelledby="cal-title" class="on-sheet overflow-hidden rounded-[var(--radius-md)] bg-sheet text-ink">
-      <div class="flex flex-wrap items-center justify-between gap-2 border-b border-sheet-line px-5 py-4 md:px-6">
-        <h2 id="cal-title" class="text-[1.25rem] font-semibold">Pick a time</h2>
-        <p class="font-mono text-[0.75rem] text-ink-2">Invites go to both principals</p>
+    <section aria-labelledby="cal-title" class="tone-light overflow-hidden border border-line">
+      <div class="flex flex-wrap items-center justify-between gap-2 border-b border-rule px-5 py-4 md:px-6">
+        <h2 id="cal-title" class="eyebrow"><span class="sq" aria-hidden="true">■</span>Pick a time</h2>
+        <p class="meta">Invites go to both principals</p>
       </div>
 
       <div id="cal-inline" class="relative min-h-[640px] w-full" data-cal-link={site.calLink} data-cal-origin={site.calOrigin}>
@@ -77,7 +77,7 @@ const tierNames = Object.fromEntries(sprints.map((s) => [s.index, s.name]));
         </noscript>
       </div>
 
-      <div class="border-t border-sheet-line px-5 py-4 text-[0.85rem] text-ink-2 md:px-6">
+      <div class="border-t border-rule px-5 py-4 text-[0.85rem] text-ink-2 md:px-6">
         <p>
           Three short questions during booking help us prepare: <strong class="font-medium text-ink">work email and company URL</strong>,
           <strong class="font-medium text-ink">primary objective</strong> ({objectives.join(' / ')}) and
@@ -88,9 +88,9 @@ const tierNames = Object.fromEntries(sprints.map((s) => [s.index, s.name]));
   </main>
 
   <footer class="border-t border-line">
-    <div class="wrap flex flex-wrap justify-between gap-3 py-6 text-[0.85rem] text-text-2">
+    <div class="wrap flex flex-wrap justify-between gap-3 py-6 font-mono text-[0.75rem] tracking-[0.08em] text-text-2 uppercase">
       <p>© 2026 {site.name}</p>
-      <p><a class="hover:text-text" href="/privacy">Privacy Policy</a> · <a class="hover:text-text" href="/terms">Terms</a></p>
+      <p class="flex gap-8"><a class="hover:text-text" href="/privacy">Privacy Policy</a><a class="hover:text-text" href="/terms">Terms of Use</a></p>
     </div>
   </footer>
 </Base>
@@ -166,7 +166,7 @@ const tierNames = Object.fromEntries(sprints.map((s) => [s.index, s.name]));
       theme: 'light',
       hideEventTypeDetails: true,
       layout: 'month_view',
-      cssVarsPerTheme: { light: { 'cal-brand': '#101312' } },
+      cssVarsPerTheme: { light: { 'cal-brand': '#0B111A' } },
     });
 
     let completed = false;

@@ -13,99 +13,119 @@ import {
 import { homeSchema } from '../lib/schema';
 
 const steps = [
-  { n: '01', t: 'Tangled', d: 'Inboxes, spreadsheets and a core nobody can touch.' },
-  { n: '02', t: 'Re-routed', d: 'One path, every system connected to it.' },
-  { n: '03', t: 'Traced', d: 'Each step logged: who, what, when.' },
+  { n: '01', t: 'As-is', d: 'It works, with seams: re-keying, approvals in chat, a core with no API.', ms: 5200 },
+  { n: '02', t: 'Re-routed', d: 'The same steps on one path, every system connected to it.', ms: 4600 },
+  { n: '03', t: 'Traced', d: 'Each step logged: who, what, when.', ms: 5200 },
 ];
+const pad = (n: number) => String(n).padStart(2, '0');
 ---
 
 <Base jsonLd={homeSchema()}>
   <Header />
 
   <main id="main">
-    <!-- HERO: pinned scene. Scrolling re-routes the tangle into one traced path. -->
-    <section aria-labelledby="hero-title" data-hero>
-      <div class="hero-track" data-track>
-        <div class="hero-pin overflow-hidden">
-          <div class="wrap grid h-full grid-rows-[auto_minmax(0,1fr)_auto] gap-4 pt-20 pb-5 md:pt-24 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:grid-rows-[minmax(0,1fr)_auto] lg:gap-x-10 lg:pt-28 lg:pb-8">
-            <div class="flex flex-col justify-center lg:row-span-1">
-              <p class="kicker kicker-ok">Product and architecture for regulated fintech</p>
-              <h1 id="hero-title" class="mt-5 text-[3.1rem] leading-[0.95] font-bold tracking-[-0.035em] min-[400px]:text-[3.5rem] sm:text-[4.6rem] lg:text-[5.2rem] xl:text-[6.2rem]">
-                Your workflow, <span class="hero-rerouted text-ok">re&#8209;routed.</span>
-              </h1>
-              <p class="mt-5 max-w-[34rem] text-[1.02rem] leading-relaxed text-text-2 sm:text-lg lg:mt-7">
-                Two principals rebuild one tangled process into a traced production system in your cloud. Live in 8&nbsp;weeks, at a fixed price.
-              </p>
-              <div class="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3 lg:mt-9">
-                <a href="/book" class="btn btn-primary btn-lg" data-cta="hero-primary">Book a {site.callLength} fit call</a>
-                <a href="#pricing" class="link py-2 max-sm:hidden" data-cta="hero-secondary">See scope and pricing</a>
-              </div>
-            </div>
+    <!-- HERO: copy on the left, a three-state workflow figure on the right that advances on its own. -->
+    <section aria-labelledby="hero-title" data-hero class="tone-dark relative overflow-hidden">
+      <div class="hero-grid pointer-events-none absolute inset-0" aria-hidden="true"></div>
+      <div class="wrap relative grid min-h-[100svh] content-center gap-12 pt-28 pb-16 md:pt-32 lg:grid-cols-12 lg:gap-x-8 lg:pt-32 lg:pb-20">
+        <div class="flex flex-col justify-center lg:col-span-5">
+          <p class="eyebrow"><span class="sq" aria-hidden="true">■</span>Product and architecture for regulated fintech</p>
+          <h1 id="hero-title" class="h1 mt-6">
+            Your workflow, <span class="whitespace-nowrap text-accent">re&#8209;routed.</span>
+          </h1>
+          <p class="mt-6 max-w-[34rem] text-[1.05rem] leading-relaxed text-text-2 sm:text-lg">
+            Two principals rebuild one tangled process into a traced production system in your cloud. Live in 8&nbsp;weeks, at a fixed price.
+          </p>
+          <div class="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3 lg:mt-10">
+            <a href="/book" class="btn btn-primary" data-cta="hero-primary">Book a {site.callLength} fit call <span class="arr" aria-hidden="true">→</span></a>
+            <a href="#pricing" class="cta-link max-sm:hidden" data-cta="hero-secondary">Scope and pricing</a>
+          </div>
+          {site.slotMonth && (
+            <p class="meta mt-10 flex items-center gap-3 lg:mt-14">
+              <span class="hero-live" aria-hidden="true"></span>
+              <span><span class="text-text">{site.slotsOpen} sprint slot</span> open for {site.slotMonth}</span>
+            </p>
+          )}
+        </div>
 
-            <div class="relative min-h-0 lg:row-span-2 lg:-mr-6">
-              <RouteDiagram layout="wide" class="max-lg:hidden" />
-              <RouteDiagram layout="tall" class="lg:hidden" />
-            </div>
+        <!-- Figure: as-is → re-routed → traced -->
+        <figure class="hero-stage card relative flex min-w-0 flex-col bg-bg/60 backdrop-blur-[2px] lg:col-span-7" data-stage aria-labelledby="hero-fig-caption">
+          <span class="corner corner-tl" aria-hidden="true"></span>
+          <span class="corner corner-tr" aria-hidden="true"></span>
+          <span class="corner corner-bl" aria-hidden="true"></span>
+          <span class="corner corner-br" aria-hidden="true"></span>
 
-            <ol class="hero-steps flex gap-8 border-t border-line pt-4 text-[0.9rem] lg:gap-10" aria-label="What the diagram shows">
-              {steps.map((s, i) => (
-                <li data-step class="flex items-start gap-3" data-active={i === 0 ? '' : undefined}>
-                  <span class="step-node mt-1.5 size-2.5 shrink-0 rounded-[2px] border" aria-hidden="true"></span>
-                  <span>
-                    <span class="font-mono text-[0.75rem]">{s.n}</span>
-                    <span class="ml-2 font-semibold">{s.t}</span>
-                    <span class="mt-0.5 block text-[0.85rem] text-text-2">{s.d}</span>
-                  </span>
-                </li>
-              ))}
-            </ol>
+          <div class="flex items-center justify-between gap-4 border-b border-line px-4 py-3 sm:px-5">
+            <p class="meta min-w-0 truncate"><span class="text-text">Fig. 01</span> · Loan intake workflow</p>
+            <div class="flex shrink-0 items-center gap-4">
+              <p class="meta tabular-nums" aria-hidden="true"><span class="text-accent" data-step-count>01</span> / {pad(steps.length)}</p>
+              <button type="button" class="hero-play" data-play aria-pressed="false" aria-label="Pause diagram">
+                <span class="hero-play-icon" aria-hidden="true"></span>
+              </button>
+            </div>
+          </div>
+
+          <div class="relative px-4 pt-8 pb-6 sm:px-8 sm:pt-10">
+            <div class="mx-auto aspect-[880/500] max-lg:hidden"><RouteDiagram layout="wide" /></div>
+            <div class="mx-auto aspect-[360/500] max-w-[22rem] lg:hidden"><RouteDiagram layout="tall" /></div>
+          </div>
+
+          <figcaption id="hero-fig-caption" class="sr-only">A loan intake workflow shown in three states: as-is, re-routed onto one path, and traced step by step.</figcaption>
+
+          <div class="hero-steps grid grid-cols-3 border-t border-line" role="group" aria-label="Diagram state">
+            {steps.map((s, i) => (
+              <button
+                type="button"
+                data-step
+                data-d={s.d}
+                data-active={i === 0 ? '' : undefined}
+                aria-pressed={i === 0 ? 'true' : 'false'}
+                style={`--ms:${s.ms}ms`}
+                class="flex flex-col gap-3 px-4 pt-0 pb-4 text-left sm:px-5 sm:pb-5 [&+&]:border-l [&+&]:border-line"
+              >
+                <span class="step-bar relative -mx-4 block h-0.5 overflow-hidden sm:-mx-5" aria-hidden="true"><span class="step-fill absolute inset-0"></span></span>
+                <span class="font-mono text-[0.75rem] tracking-[0.12em] uppercase">[{s.n}] {s.t}</span>
+                <span class="text-[0.875rem] leading-snug text-text-2 max-md:hidden">{s.d}</span>
+              </button>
+            ))}
+          </div>
+          <p class="border-t border-line px-4 py-3 text-[0.875rem] leading-snug text-text-2 md:hidden" data-step-caption>{steps[0].d}</p>
+        </figure>
+      </div>
+    </section>
+
+    <!-- [01] PROBLEM -->
+    <section id="where-it-breaks" aria-labelledby="breaks-title" class="tone-light section">
+      <div class="wrap">
+        <div class="reveal grid gap-8 lg:grid-cols-12 lg:gap-8">
+          <p class="eyebrow lg:col-span-3"><span class="idx">[01]</span><span class="sq" aria-hidden="true">■</span><span>Where workflows break</span></p>
+          <div class="lg:col-span-9">
+            <h2 id="breaks-title" class="h2 max-w-[22ch]">AI rarely fails at the model. It fails at the handoff.</h2>
+            <p class="mt-8 max-w-[52ch] text-[1.25rem] leading-normal text-ink-2 md:text-[1.5rem] md:leading-[1.45]">
+              Most pilots stall because they run next to the real process, not inside it. The work that matters is connecting the inbox, the spreadsheet and the core, and putting a human decision at the right step.
+            </p>
+            <a href="#how-it-works" class="cta-link mt-8">How it works <span class="arr" aria-hidden="true">→</span></a>
           </div>
         </div>
-      </div>
-    </section>
 
-    <!-- PRIOR EXPERIENCE -->
-    <section aria-labelledby="cred-title" class="border-y border-line bg-bg-2">
-      <div class="wrap py-14 md:py-16">
-        <h2 id="cred-title" class="kicker">Where our principals have done this before</h2>
-        <ul class="mt-8 grid gap-x-10 gap-y-8 sm:grid-cols-2 lg:grid-cols-4">
-          {credibility.map((c) => (
-            <li class="reveal">
-              <p class="text-[1.2rem] leading-tight font-semibold tracking-[-0.015em]">{c.label}</p>
-              <p class="mt-1 font-mono text-[0.72rem] text-text-3">{c.note}</p>
-              <p class="mt-3 text-[0.93rem] leading-relaxed text-text-2">{c.text}</p>
-            </li>
-          ))}
-        </ul>
-      </div>
-    </section>
-
-    <!-- WHERE IT BREAKS -->
-    <section id="where-it-breaks" aria-labelledby="breaks-title" class="section">
-      <div class="wrap">
-        <SectionHead label="Where workflows break" titleId="breaks-title">
-          <Fragment slot="title">AI rarely fails at the model. It fails at the handoff.</Fragment>
-          <p class="lede">Most pilots stall because they run next to the real process, not inside it. The work that matters is connecting the inbox, the spreadsheet and the core, and putting a human decision at the right step.</p>
-        </SectionHead>
-
-        <div class="mt-16 grid gap-12 lg:mt-24 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,0.8fr)] lg:gap-20">
-          <ol class="border-t border-line">
-            {faults.map((f) => (
-              <li class="reveal grid grid-cols-[2.25rem_minmax(0,1fr)] gap-4 border-b border-line py-6 sm:grid-cols-[3rem_14rem_minmax(0,1fr)] sm:gap-6">
-                <span class="mt-1.5 grid size-3 place-items-center rounded-[2px] border-2 border-fault" aria-hidden="true"></span>
-                <h3 class="text-[1.25rem] leading-snug font-semibold tracking-[-0.015em]">{f.title}</h3>
-                <p class="col-start-2 leading-relaxed text-text-2 sm:col-start-3">{f.text}</p>
+        <div class="mt-16 grid gap-12 lg:mt-24 lg:grid-cols-12 lg:gap-8">
+          <ol class="border-t border-rule lg:col-span-7 lg:col-start-4">
+            {faults.map((f, i) => (
+              <li class="reveal grid grid-cols-[3rem_minmax(0,1fr)] gap-x-4 gap-y-2 border-b border-rule py-6 sm:grid-cols-[3.5rem_13rem_minmax(0,1fr)] sm:gap-x-6">
+                <span class="pt-1.5 font-mono text-[0.75rem] tracking-[0.12em] text-ink-2">[{pad(i + 1)}]</span>
+                <h3 class="text-[1.25rem] leading-snug font-medium tracking-[-0.01em]">{f.title}</h3>
+                <p class="col-start-2 leading-relaxed text-ink-2 sm:col-start-3">{f.text}</p>
               </li>
             ))}
           </ol>
 
-          <div class="flex flex-col gap-12">
+          <div class="grid gap-px border border-rule bg-[var(--rule)] sm:grid-cols-2 lg:col-span-2 lg:grid-cols-1 lg:self-start lg:border-0 lg:bg-transparent lg:gap-10">
             {evidence.map((e) => (
-              <figure class="reveal border-l-2 border-line-2 pl-6">
-                <p class="text-[4.5rem] leading-none font-bold tracking-[-0.045em] sm:text-[5.5rem]" style="font-stretch: 85%">{e.figure}</p>
+              <figure class="reveal bg-paper p-6 lg:border-t lg:border-rule lg:p-0 lg:pt-5">
+                <p class="text-[3.5rem] leading-none font-medium tracking-[-0.04em] text-accent-2 lg:text-[3rem]">{e.figure}</p>
                 <figcaption class="mt-4">
-                  <p class="leading-relaxed text-text">{e.text}</p>
-                  <p class="mt-2 font-mono text-[0.75rem] text-text-3">{e.source}</p>
+                  <p class="text-[0.95rem] leading-relaxed">{e.text}</p>
+                  <p class="meta mt-3">{e.source}</p>
                 </figcaption>
               </figure>
             ))}
@@ -114,128 +134,152 @@ const steps = [
       </div>
     </section>
 
-    <!-- HOW IT WORKS: the route in three legs -->
-    <section id="how-it-works" aria-labelledby="how-title" class="section border-t border-line bg-bg-2">
+    <!-- [02] HOW IT WORKS -->
+    <section id="how-it-works" aria-labelledby="how-title" class="tone-dark section">
       <div class="wrap">
-        <SectionHead label="How it works" titleId="how-title">
+        <SectionHead index="02" label="How it works" titleId="how-title">
           <Fragment slot="title">One workflow. Two sprints. Live in 8 weeks.</Fragment>
           <p class="lede">We keep the first engagement to a single workflow so it can reach production while your security review and vendor onboarding run alongside it.</p>
         </SectionHead>
 
-        <ol class="relative mt-16 grid gap-12 lg:mt-24 lg:grid-cols-3 lg:gap-0">
-          <span class="rule-in absolute top-[7px] right-0 left-0 hidden h-0.5 bg-ok lg:block" aria-hidden="true"></span>
-          <span class="absolute top-0 bottom-0 left-[7px] w-0.5 bg-line-2 lg:hidden" aria-hidden="true"></span>
+        <ol class="mt-16 grid gap-px border border-line bg-line lg:mt-20 lg:grid-cols-3">
           {route.map((r, i) => (
-            <li class="reveal relative pl-10 lg:pr-12 lg:pl-0">
-              <span class:list={['absolute top-0 left-0 size-4 rounded-[3px] border-2', i < 2 ? 'border-ok bg-ok' : 'border-ok bg-bg-2']} aria-hidden="true"></span>
-              <p class="font-mono text-[0.78rem] text-ok lg:mt-10">{r.week}</p>
-              <h3 class="mt-3 text-[2rem] leading-none font-bold tracking-[-0.03em] sm:text-[2.4rem]">{r.title}</h3>
-              <p class="mt-4 max-w-[36ch] leading-relaxed text-text-2">{r.text}</p>
+            <li class="reveal group flex flex-col bg-surface p-6 transition-colors duration-300 hover:bg-[#121925] sm:p-8">
+              <div class="flex items-center justify-between">
+                <span class="meta text-accent">{r.week}</span>
+                <span class="meta">{pad(i + 1)} / {pad(route.length)}</span>
+              </div>
+              <div class="mt-8 flex gap-1" aria-hidden="true">
+                {route.map((_, j) => <span class:list={['h-0.5 flex-1', j <= i ? 'bg-accent' : 'bg-line-2']}></span>)}
+              </div>
+              <h3 class="h3 mt-8 text-[1.75rem] sm:text-[2rem]">{r.title}</h3>
+              <p class="mt-4 max-w-[40ch] leading-relaxed text-text-2">{r.text}</p>
             </li>
           ))}
         </ol>
       </div>
     </section>
 
-    <!-- WHERE WE MOVE A NUMBER -->
-    <section aria-labelledby="workflows-title" class="section">
+    <!-- [03] TYPICAL WORKFLOWS -->
+    <section aria-labelledby="workflows-title" class="tone-light section">
       <div class="wrap">
-        <SectionHead label="Typical first workflows" titleId="workflows-title">
+        <SectionHead index="03" label="Typical first workflows" titleId="workflows-title">
           <Fragment slot="title">Pick one. We agree the number it has to move.</Fragment>
           <p class="lede">The Blueprint fixes a baseline and a target before any code is written, so the Pilot is judged on a measurement, not a demo.</p>
         </SectionHead>
 
-        <div class="mt-16 lg:mt-24" role="table" aria-label="Typical first workflows">
-          <div role="row" class="hidden grid-cols-[minmax(0,0.9fr)_minmax(0,1.2fr)_minmax(0,1fr)] gap-8 pb-4 font-mono text-[0.75rem] text-text-3 md:grid">
-            <span role="columnheader">Workflow</span>
-            <span role="columnheader">What it replaces</span>
-            <span role="columnheader">Measured by</span>
+        <div class="mt-16 lg:mt-20" role="table" aria-label="Typical first workflows">
+          <div role="row" class="meta hidden grid-cols-12 gap-8 border-b border-rule-2 pb-4 md:grid">
+            <span role="columnheader" class="col-span-4">Workflow</span>
+            <span role="columnheader" class="col-span-4">What it replaces</span>
+            <span role="columnheader" class="col-span-4">Measured by</span>
           </div>
-          {workflows.map((w) => (
-            <div role="row" class="reveal relative grid gap-2 py-6 md:grid-cols-[minmax(0,0.9fr)_minmax(0,1.2fr)_minmax(0,1fr)] md:gap-8">
-              <span class="rule-in absolute inset-x-0 top-0 h-px bg-line-2" aria-hidden="true"></span>
-              <span role="cell" class="text-[1.3rem] leading-snug font-semibold tracking-[-0.015em]">{w.name}</span>
-              <span role="cell" class="leading-relaxed text-text-2"><span class="mr-2 inline-block size-2 rounded-[1px] border border-fault align-middle" aria-hidden="true"></span>{w.replaces}</span>
-              <span role="cell" class="font-mono text-[0.85rem] leading-relaxed text-ok">{w.measure}</span>
+          {workflows.map((w, i) => (
+            <div role="row" class="reveal group relative grid gap-3 py-6 md:grid-cols-12 md:gap-8 md:py-7">
+              <span class="rule-in absolute inset-x-0 bottom-0 h-px bg-[var(--rule)]" aria-hidden="true"></span>
+              <span role="cell" class="flex flex-col gap-3 md:col-span-4">
+                <span class="meta">[{pad(i + 1)}]</span>
+                <span class="text-[1.25rem] leading-snug font-medium tracking-[-0.01em] md:text-[1.5rem]">{w.name}</span>
+              </span>
+              <span role="cell" class="leading-relaxed text-ink-2 md:col-span-4 md:pt-7">{w.replaces}</span>
+              <span role="cell" class="font-mono text-[0.8125rem] leading-relaxed text-accent-2 md:col-span-4 md:pt-7">{w.measure}</span>
             </div>
           ))}
         </div>
       </div>
     </section>
 
-    <!-- PRICING: a light sheet -->
-    <section id="pricing" aria-labelledby="pricing-title" class="on-sheet section bg-sheet text-ink">
+    <!-- [04] PRICING -->
+    <section id="pricing" aria-labelledby="pricing-title" class="tone-dark section">
       <div class="wrap">
-        <SectionHead label="Scope and pricing" titleId="pricing-title" sheet>
+        <SectionHead index="04" label="Scope and pricing" titleId="pricing-title">
           <Fragment slot="title">Fixed scope. Prices on the page.</Fragment>
-          <p class="lede !text-ink-2">{pricingNote}</p>
+          <p class="lede">{pricingNote}</p>
         </SectionHead>
 
-        <ol class="mt-16 grid gap-5 lg:mt-24 lg:grid-cols-3">
+        <ol class="mt-16 grid gap-6 lg:mt-20 lg:grid-cols-3 lg:gap-8">
           {sprints.map((s) => (
             <li class:list={[
-              'reveal relative flex flex-col rounded-[var(--radius-md)] p-6 sm:p-8',
-              s.featured ? 'bg-ink text-sheet' : 'border border-sheet-line bg-white/50',
+              'reveal card card-hover relative flex flex-col p-6 sm:p-8',
+              s.featured ? 'border-accent! bg-surface' : 'bg-bg',
             ]}>
-              <div class="flex items-baseline justify-between gap-4">
-                <span class:list={['font-mono text-[0.78rem]', s.featured ? 'text-ok' : 'text-ink-2']}>{s.index} · {s.term}</span>
-                {s.featured && <span class="rounded-[var(--radius-xs)] bg-ok px-2 py-0.5 font-mono text-[0.7rem] font-medium text-ink">Start here</span>}
+              <div class="flex items-center justify-between gap-4">
+                <span class="meta"><span class="text-text">[{s.index}]</span> {s.term}</span>
+                {s.featured && <span class="tag tag-hi">Start here</span>}
               </div>
-              <h3 class="mt-6 text-[2rem] leading-none font-bold tracking-[-0.03em]">{s.name}</h3>
-              <p class="mt-5 flex items-baseline gap-1.5">
-                <span class="text-[2.5rem] leading-none font-bold tracking-[-0.04em]" style="font-stretch: 85%">{s.price.replace('From ', '')}</span>
-                <span class:list={['text-[0.95rem]', s.featured ? 'text-sheet/70' : 'text-ink-2']}>{s.priceUnit ?? (s.price.startsWith('From') ? 'starting' : '')}</span>
+              <h3 class="h3 mt-10 text-[1.75rem]">{s.name}</h3>
+              <p class="mt-5 flex items-baseline gap-2 border-b border-line pb-6">
+                <span class="text-[2.75rem] leading-none font-medium tracking-[-0.04em]">{s.price.replace('From ', '')}</span>
+                <span class="meta">{s.priceUnit ?? (s.price.startsWith('From') ? 'starting' : '')}</span>
               </p>
-              <p class:list={['mt-5 leading-relaxed', s.featured ? 'text-sheet/85' : 'text-ink-2']}>{s.pitch}</p>
-              <ul class="mt-6 flex flex-1 flex-col text-[0.94rem] leading-snug">
+              <p class="mt-6 leading-relaxed text-text-2">{s.pitch}</p>
+              <ul class="mt-6 flex flex-1 flex-col text-[0.95rem] leading-snug">
                 {s.deliverables.map((d) => (
-                  <li class:list={['flex gap-3 border-t py-3', s.featured ? 'border-sheet/15' : 'border-sheet-line']}>
-                    <span class:list={['mt-[0.45rem] size-2 shrink-0 rounded-[1px]', s.featured ? 'bg-ok' : 'bg-ok-deep']} aria-hidden="true"></span>
-                    {d}
+                  <li class="flex gap-3 border-t border-line py-3">
+                    <span class="pt-px text-[0.6rem] text-accent" aria-hidden="true">■</span>{d}
                   </li>
                 ))}
               </ul>
-              {s.note && <p class:list={['mt-2 font-mono text-[0.78rem]', s.featured ? 'text-ok' : 'text-ink']}>{s.note}</p>}
-              <a href={`/book?tier=${s.index}`} class:list={['btn mt-8 w-full', s.featured ? 'btn-primary' : 'btn-outline-ink']} data-cta={s.ctaId}>{s.cta}</a>
+              {s.note && <p class="meta mt-3 text-accent">{s.note}</p>}
+              <a href={`/book?tier=${s.index}`} class:list={['btn mt-8 w-full justify-between', s.featured ? 'btn-primary' : 'btn-ghost']} data-cta={s.ctaId}>{s.cta} <span class="arr" aria-hidden="true">→</span></a>
             </li>
           ))}
         </ol>
-        <p class="mt-8 font-mono text-[0.78rem] text-ink-2">All prices in USD. The Blueprint fee is credited in full against the Pilot. Final scope and quote are fixed in writing before kickoff.</p>
+        <p class="meta mt-8 max-w-[90ch] leading-relaxed normal-case tracking-[0.02em]">All prices in USD. The Blueprint fee is credited in full against the Pilot. Final scope and quote are fixed in writing before kickoff.</p>
       </div>
     </section>
 
-    <!-- TRACK RECORD -->
-    <section id="track-record" aria-labelledby="track-title" class="section">
+    <!-- [05] TRACK RECORD -->
+    <section id="track-record" aria-labelledby="track-title" class="tone-light-2 section">
       <div class="wrap">
-        <SectionHead label="Track record" titleId="track-title">
+        <SectionHead index="05" label="Track record" titleId="track-title">
           <Fragment slot="title">Built inside lenders, banks and enterprise platforms.</Fragment>
           <p class="lede">Work our principals led before founding {site.name}. Company results are the companies’ own; deeper walkthroughs are available live under NDA.</p>
         </SectionHead>
+
         <CaseStudies client:visible cases={cases} />
+
+        <div class="mt-20 lg:mt-28" aria-labelledby="cred-title">
+          <h3 id="cred-title" class="meta">Where our principals have done this before</h3>
+          <ul class="mt-6 grid gap-px border border-rule bg-[var(--rule)] sm:grid-cols-2 lg:grid-cols-4">
+            {credibility.map((c, i) => (
+              <li class="reveal flex flex-col bg-paper-2 p-6 sm:p-7">
+                <div class="flex items-center justify-between gap-4">
+                  <p class="meta">[{pad(i + 1)}]</p>
+                  <p class="meta text-right">{c.note}</p>
+                </div>
+                <p class="mt-10 text-[2.75rem] leading-none font-medium tracking-[-0.04em] text-accent-2 whitespace-nowrap">{c.figure}</p>
+                <p class="mt-6 border-t border-rule pt-5 text-[1.15rem] leading-snug font-medium tracking-[-0.01em]">{c.label}</p>
+                <p class="mt-3 text-[0.93rem] leading-relaxed text-ink-2">{c.text}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
       </div>
     </section>
 
-    <!-- PRINCIPALS -->
-    <section id="principals" aria-labelledby="principals-title" class="section border-t border-line bg-bg-2">
+    <!-- [06] PRINCIPALS -->
+    <section id="principals" aria-labelledby="principals-title" class="tone-dark section">
       <div class="wrap">
-        <SectionHead label="Principals" titleId="principals-title">
+        <SectionHead index="06" label="Principals" titleId="principals-title">
           <Fragment slot="title">The two people on the call are the two people in your repo.</Fragment>
           <p class="lede">No account managers and no junior handoffs. Product and architecture decisions are made by the people who own them.</p>
         </SectionHead>
 
-        <div class="mt-16 grid gap-16 lg:mt-24 lg:grid-cols-2 lg:gap-12">
+        <div class="mt-16 grid gap-6 lg:mt-20 lg:grid-cols-2 lg:gap-8">
           {principals.map((p, i) => (
-            <article class="reveal grid gap-6 sm:grid-cols-[13rem_minmax(0,1fr)] sm:gap-8 lg:grid-cols-1 xl:grid-cols-[15rem_minmax(0,1fr)]">
-              <Portrait src={p.photo} initials={p.initials} alt={`Portrait of ${p.name}`} variant={i} class="max-w-[15rem]" />
-              <div>
-                <h3 class="text-[2rem] leading-none font-bold tracking-[-0.03em]">{p.name}</h3>
+            <article class="reveal card card-hover grid gap-6 p-6 sm:grid-cols-[12rem_minmax(0,1fr)] sm:gap-8 sm:p-8 lg:grid-cols-1 xl:grid-cols-[13rem_minmax(0,1fr)]">
+              <Portrait src={p.photo} initials={p.initials} alt={`Portrait of ${p.name}`} variant={i} class="max-w-[13rem]" />
+              <div class="flex flex-col">
+                <p class="meta">[{pad(i + 1)}] {p.shortRole}</p>
+                <h3 class="h3 mt-4 text-[1.75rem]">{p.name}</h3>
                 <p class="mt-2 text-[0.95rem] text-text-2">{p.role}</p>
-                <p class="mt-5 border-t border-line pt-5 leading-relaxed text-text-2">{p.bio}</p>
-                <ul class="mt-5 flex flex-wrap gap-2" aria-label="Core competencies">
+                <p class="mt-5 border-t border-line pt-5 text-[0.95rem] leading-relaxed text-text-2">{p.bio}</p>
+                <ul class="mt-5 flex flex-wrap gap-x-4 gap-y-2" aria-label="Core competencies">
                   {p.tags.map((t) => <li class="tag">{t}</li>)}
                 </ul>
-                <a href={p.linkedin} target="_blank" rel="noopener noreferrer" class="link mt-5 inline-block text-[0.95rem]" data-cta={`linkedin-${p.id}`}>
-                  LinkedIn<span class="sr-only">: {p.name} (opens in a new tab)</span>
+                <a href={p.linkedin} target="_blank" rel="noopener noreferrer" class="cta-link mt-6 self-start" data-cta={`linkedin-${p.id}`}>
+                  LinkedIn <span class="arr arr-up" aria-hidden="true">↗</span><span class="sr-only">: {p.name} (opens in a new tab)</span>
                 </a>
               </div>
             </article>
@@ -244,57 +288,61 @@ const steps = [
       </div>
     </section>
 
-    <!-- TERMS, TURN-DOWNS, CONTINUITY -->
-    <section aria-labelledby="terms-title" class="section">
+    <!-- [07] TERMS, TURN-DOWNS, CONTINUITY -->
+    <section aria-labelledby="terms-title" class="tone-light section">
       <div class="wrap">
-        <SectionHead label="How we work" titleId="terms-title">
+        <SectionHead index="07" label="How we work" titleId="terms-title">
           <Fragment slot="title">Four terms in every engagement.</Fragment>
         </SectionHead>
-        <ol class="mt-14 grid gap-x-10 gap-y-10 sm:grid-cols-2 lg:mt-20 lg:grid-cols-4">
-          {principles.map((p) => (
-            <li class="reveal border-t-2 border-ok pt-5">
-              <h3 class="text-[1.3rem] leading-snug font-semibold tracking-[-0.015em]">{p.title}</h3>
-              <p class="mt-3 text-[0.95rem] leading-relaxed text-text-2">{p.text}</p>
+        <ol class="mt-16 grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:mt-20 lg:grid-cols-4">
+          {principles.map((p, i) => (
+            <li class="reveal border-t-2 border-accent-2 pt-5">
+              <p class="meta">[{pad(i + 1)}]</p>
+              <h3 class="mt-4 text-[1.25rem] leading-snug font-medium tracking-[-0.01em]">{p.title}</h3>
+              <p class="mt-3 text-[0.95rem] leading-relaxed text-ink-2">{p.text}</p>
             </li>
           ))}
         </ol>
 
-        <div class="mt-20 grid gap-6 lg:mt-28 lg:grid-cols-2">
-          <div class="reveal rounded-[var(--radius-md)] border border-line p-6 sm:p-8">
-            <h3 class="text-[1.5rem] font-semibold tracking-[-0.02em]">What we turn down</h3>
-            <ul class="mt-5 flex flex-col">
+        <div class="mt-20 grid gap-6 lg:mt-28 lg:grid-cols-2 lg:gap-8">
+          <div class="reveal card bg-paper-2 p-6 sm:p-8">
+            <p class="eyebrow"><span class="sq" aria-hidden="true">■</span>Out of scope</p>
+            <h3 class="h3 mt-5">What we turn down</h3>
+            <ul class="mt-6 flex flex-col">
               {turnDown.map((t) => (
-                <li class="flex gap-3 border-t border-line py-3 text-text-2">
-                  <span class="mt-[0.5rem] size-2 shrink-0 rounded-[1px] border border-fault" aria-hidden="true"></span>{t}
+                <li class="flex gap-4 border-t border-rule py-3 text-ink-2">
+                  <span class="font-mono text-[0.85rem] text-ink" aria-hidden="true">×</span>{t}
                 </li>
               ))}
             </ul>
           </div>
-          <div class="reveal rounded-[var(--radius-md)] border border-line p-6 sm:p-8">
-            <h3 class="text-[1.5rem] font-semibold tracking-[-0.02em]">{continuity.title}</h3>
-            <p class="mt-5 border-t border-line pt-5 leading-relaxed text-text-2">{continuity.text}</p>
-            <p class="mt-5 font-mono text-[0.78rem] text-text-3">{site.location}</p>
+          <div class="reveal card bg-paper-2 p-6 sm:p-8">
+            <p class="eyebrow"><span class="sq" aria-hidden="true">■</span>Continuity</p>
+            <h3 class="h3 mt-5">{continuity.title}</h3>
+            <p class="mt-6 border-t border-rule pt-5 leading-relaxed text-ink-2">{continuity.text}</p>
+            <p class="meta mt-6">{site.location}</p>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- FAQ -->
-    <section id="faq" aria-labelledby="faq-title" class="section border-t border-line bg-bg-2">
-      <div class="wrap grid gap-12 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-20">
-        <div class="reveal">
-          <p class="kicker">FAQ</p>
-          <h2 id="faq-title" class="h2 mt-5">Straight answers.</h2>
+    <!-- [08] FAQ -->
+    <section id="faq" aria-labelledby="faq-title" class="tone-surface section">
+      <div class="wrap grid gap-12 lg:grid-cols-12 lg:gap-8">
+        <div class="reveal lg:col-span-4">
+          <p class="eyebrow"><span class="idx">[08]</span><span class="sq" aria-hidden="true">■</span><span>FAQ</span></p>
+          <h2 id="faq-title" class="h2 mt-8">Straight answers.</h2>
           <p class="mt-6 max-w-sm text-text-2">Something else? Ask on the call, or email <a class="link" href={`mailto:${site.email}`}>{site.email}</a>.</p>
         </div>
-        <div>
+        <div class="lg:col-span-7 lg:col-start-6">
           {faq.map((f, i) => (
             <details class="group border-b border-line first:border-t" name="faq" open={i === 0}>
-              <summary class="flex list-none items-start justify-between gap-6 py-6 text-left text-[1.2rem] leading-snug font-semibold tracking-[-0.015em] transition-colors hover:text-ok md:text-[1.35rem] [&::-webkit-details-marker]:hidden">
-                <span>{f.q}</span>
+              <summary class="grid list-none grid-cols-[3rem_minmax(0,1fr)_auto] items-start gap-4 py-6 text-left transition-colors duration-200 hover:text-accent [&::-webkit-details-marker]:hidden">
+                <span class="pt-1.5 font-mono text-[0.75rem] tracking-[0.12em] text-text-2">[{pad(i + 1)}]</span>
+                <span class="text-[1.15rem] leading-snug font-medium tracking-[-0.01em] md:text-[1.3rem]">{f.q}</span>
                 <svg aria-hidden="true" class="mt-2 shrink-0" width="14" height="14" viewBox="0 0 14 14"><path d="M1 7h12" stroke="currentColor" stroke-width="1.5"/><path d="M7 1v12" stroke="currentColor" stroke-width="1.5" class="group-open:hidden"/></svg>
               </summary>
-              <p class="max-w-[62ch] pr-10 pb-7 leading-relaxed text-text-2">{f.a}</p>
+              <p class="max-w-[62ch] pr-10 pb-7 pl-16 leading-relaxed text-text-2">{f.a}</p>
             </details>
           ))}
         </div>
@@ -302,26 +350,26 @@ const steps = [
     </section>
 
     <!-- CLOSING: the routed end state -->
-    <section aria-labelledby="final-title" class="relative overflow-hidden border-t border-line">
-      <div class="wrap grid gap-12 py-24 md:py-32 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:items-center lg:gap-16">
-        <div class="reveal">
-          <p class="kicker kicker-ok">Next step</p>
-          <h2 id="final-title" class="h2 mt-5 max-w-[16ch]">Bring one workflow to the call.</h2>
-          <p class="mt-6 max-w-[48ch] text-lg leading-relaxed text-text-2">
-            A {site.callLength} call with Oleksandr and Andriy. Walk us through the process your team works around. You leave with an honest view of whether a Blueprint makes sense, and what it would cost.
+    <section aria-labelledby="final-title" class="tone-light-2 relative overflow-hidden">
+      <div class="wrap grid gap-12 py-20 md:py-28 lg:grid-cols-12 lg:items-center lg:gap-8">
+        <div class="reveal lg:col-span-6">
+          <p class="eyebrow"><span class="idx">[09]</span><span class="sq" aria-hidden="true">■</span><span>Next step</span></p>
+          <h2 id="final-title" class="h2 mt-8 max-w-[16ch]">Bring one workflow to the call.</h2>
+          <p class="mt-6 max-w-[48ch] text-lg leading-relaxed text-ink-2">
+            A {site.callLength} call with Alex and Andriy. Walk us through the process your team works around. You leave with an honest view of whether a Blueprint makes sense, and what it would cost.
           </p>
-          <div class="mt-9 flex flex-wrap items-center gap-x-6 gap-y-4">
-            <a href="/book" class="btn btn-primary btn-lg" data-cta="final-primary">Book a {site.callLength} fit call</a>
-            <a href={`mailto:${site.email}`} class="link" data-cta="final-email">{site.email}</a>
+          <div class="mt-10 flex flex-wrap items-center gap-x-6 gap-y-4">
+            <a href="/book" class="btn btn-ink" data-cta="final-primary">Book a {site.callLength} fit call <span class="arr" aria-hidden="true">→</span></a>
+            <a href={`mailto:${site.email}`} class="cta-link normal-case tracking-[0.02em]" data-cta="final-email">{site.email}</a>
           </div>
           {site.slotMonth && (
-            <p class="mt-6 flex items-center gap-2 font-mono text-[0.8rem] text-text-2">
-              <span class="size-2 rounded-[1px] bg-ok" aria-hidden="true"></span>
+            <p class="meta mt-8 flex items-center gap-3 text-ink">
+              <span class="text-accent-2" aria-hidden="true">■</span>
               {site.slotsOpen} sprint slot open for {site.slotMonth}
             </p>
           )}
         </div>
-        <div class="reveal aspect-[880/580] w-full">
+        <div class="reveal aspect-[880/500] w-full lg:col-span-6">
           <RouteDiagram layout="wide" static />
         </div>
       </div>

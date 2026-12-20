@@ -1,19 +1,54 @@
 ---
 import Logo from './Logo.astro';
-import { site } from '../data/site';
+import { site, nav, sprints, principals } from '../data/site';
 ---
-<footer class="border-t border-line bg-bg text-text-2">
-  <div class="wrap flex flex-col gap-6 py-10 text-[0.9rem] md:flex-row md:items-center md:justify-between">
-    <div class="flex flex-col gap-3 md:flex-row md:items-center md:gap-6">
-      <a href="/" aria-label="3drops home" class="text-text"><Logo /></a>
-      <p>© 2026 {site.name} · Kyiv, UA · Working with teams in the US, UK, EU and APAC</p>
+<footer class="tone-dark border-t border-line">
+  <div class="wrap grid gap-12 py-16 md:grid-cols-2 lg:grid-cols-12 lg:gap-8 lg:py-24">
+    <div class="lg:col-span-5">
+      <a href="/" aria-label="3drops home"><Logo /></a>
+      <p class="mt-6 max-w-[40ch] text-text-2">
+        Two principals, product and architecture, rebuild one tangled workflow into a traced production system in your cloud. Fixed scope, fixed price, live in 8 weeks.
+      </p>
     </div>
-    <nav aria-label="Legal">
-      <ul class="flex flex-wrap gap-x-6 gap-y-2">
-        <li><a class="hover:text-text" href="/privacy">Privacy Policy</a></li>
-        <li><a class="hover:text-text" href="/terms">Terms</a></li>
-        <li><a class="hover:text-text" href={`mailto:${site.email}`}>{site.email}</a></li>
+
+    <nav aria-labelledby="f-eng" class="lg:col-span-2">
+      <h2 id="f-eng" class="eyebrow"><span class="sq" aria-hidden="true">■</span>Engagements</h2>
+      <ul class="mt-6 flex flex-col gap-3 text-[0.95rem]">
+        {sprints.map((s) => (
+          <li><a class="text-text-2 transition-colors hover:text-text" href={`/book?tier=${s.index}`}>{s.name}</a></li>
+        ))}
       </ul>
     </nav>
+
+    <nav aria-labelledby="f-site" class="lg:col-span-2">
+      <h2 id="f-site" class="eyebrow"><span class="sq" aria-hidden="true">■</span>Company</h2>
+      <ul class="mt-6 flex flex-col gap-3 text-[0.95rem]">
+        {nav.map((n) => (
+          <li><a class="text-text-2 transition-colors hover:text-text" href={n.href}>{n.label}</a></li>
+        ))}
+      </ul>
+    </nav>
+
+    <div class="lg:col-span-3">
+      <h2 class="eyebrow"><span class="sq" aria-hidden="true">■</span>Contact</h2>
+      <ul class="mt-6 flex flex-col gap-3 text-[0.95rem]">
+        <li><a class="text-text transition-colors hover:text-accent" href={`mailto:${site.email}`}>{site.email}</a></li>
+        <li><a class="text-text-2 transition-colors hover:text-text" href={site.linkedinCompany} target="_blank" rel="noopener noreferrer">LinkedIn: 3drops<span class="sr-only"> (opens in a new tab)</span></a></li>
+        {principals.map((p) => (
+          <li><a class="text-text-2 transition-colors hover:text-text" href={p.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn: {p.name}<span class="sr-only"> (opens in a new tab)</span></a></li>
+        ))}
+        <li class="meta mt-2">{site.location}</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="border-t border-line">
+    <div class="wrap flex flex-col gap-4 py-6 font-mono text-[0.75rem] tracking-[0.08em] text-text-2 uppercase md:flex-row md:items-center md:justify-between">
+      <p>© 2026 {site.name} · Working with teams in the US, UK, EU and APAC</p>
+      <ul class="flex flex-wrap gap-x-8 gap-y-2" aria-label="Legal">
+        <li><a class="transition-colors hover:text-text" href="/privacy">Privacy Policy</a></li>
+        <li><a class="transition-colors hover:text-text" href="/terms">Terms of Use</a></li>
+      </ul>
+    </div>
   </div>
 </footer>

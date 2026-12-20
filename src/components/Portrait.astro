@@ -42,7 +42,7 @@ const bust = (o: number) => {
     `C ${cx + neck + 30} ${222 - o * 0.4} ${cx + sh} ${236 - o * 0.3} ${cx + sh} ${base}`,
   ].join(' ');
 };
-const avatarCls = ['size-9 rounded-full ring-2 ring-bg'];
+const avatarCls = ['size-9 ring-2 ring-[var(--tone-bg)]'];
 ---
 {
   photoOnly && !hasPhoto ? null : size === 'avatar' ? (
@@ -52,16 +52,16 @@ const avatarCls = ['size-9 rounded-full ring-2 ring-bg'];
       <span aria-hidden="true" class:list={[...avatarCls, 'grid place-items-center bg-surface font-mono text-[0.6rem] text-text-2', cls]}>{initials}</span>
     )
   ) : hasPhoto ? (
-    <img src={src} alt={alt} width="720" height="840" loading={eager ? 'eager' : 'lazy'} decoding="async" class:list={['aspect-[6/7] w-full rounded-[var(--radius-md)] bg-surface object-cover', cls]} />
+    <img src={src} alt={alt} width="720" height="840" loading={eager ? 'eager' : 'lazy'} decoding="async" class:list={['aspect-[6/7] w-full bg-surface object-cover', cls]} />
   ) : (
-    <div role="img" aria-label={`${alt} (line drawing, photo coming soon)`} class:list={['relative aspect-[6/7] w-full overflow-hidden rounded-[var(--radius-md)] border border-line bg-bg-2', cls]}>
+    <div role="img" aria-label={`${alt} (line drawing, photo coming soon)`} class:list={['relative aspect-[6/7] w-full overflow-hidden border border-line bg-surface', cls]}>
       <svg viewBox="0 0 240 280" class="absolute inset-0 h-full w-full" aria-hidden="true" preserveAspectRatio="xMidYMax slice">
         <g fill="none" stroke-linecap="round">
           {rings.map((o, i) => (
             <path d={bust(o)} stroke={i === 0 ? 'var(--color-text)' : 'var(--color-line-2)'} stroke-width={i === 0 ? 1.5 : 1} />
           ))}
         </g>
-        <rect x={cx - 4} y={cy - 4} width="8" height="8" rx="1.5" fill="var(--color-ok)" />
+        <rect x={cx - 4} y={cy - 4} width="8" height="8" fill="var(--color-accent)" />
       </svg>
       <span class="absolute top-4 left-4 font-mono text-[0.72rem] text-text-2">{initials}</span>
     </div>

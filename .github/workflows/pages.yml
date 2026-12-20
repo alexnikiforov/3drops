@@ -1,7 +1,12 @@
 # Fallback: static deploy to GitHub Pages (no /api functions). Primary target is Cloudflare Pages.
 name: Deploy to GitHub Pages
 on:
+  push:
+    branches: [main]
   workflow_dispatch:
+concurrency:
+  group: pages
+  cancel-in-progress: true
 permissions:
   contents: read
   pages: write

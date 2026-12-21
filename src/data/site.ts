@@ -14,7 +14,11 @@ export const site = {
   location: 'Kyiv, Ukraine (UTC+2)',
   areaServed: ['US', 'AU', 'GB', 'EU'],
   // Real availability, set by hand. Set slotMonth to null to hide the line.
-  slotMonth: 'January' as string | null,
+  // bookedMonth: optional fully booked month shown before the open one.
+  // slotMonthKey (YYYY-MM) opens the booking calendar on that month.
+  bookedMonth: 'January' as string | null,
+  slotMonth: 'February' as string | null,
+  slotMonthKey: '2027-02' as string | null,
   slotsOpen: 1,
   // Cal.com event: a collective event with both principals as hosts.
   calLink: '3drops/30min',

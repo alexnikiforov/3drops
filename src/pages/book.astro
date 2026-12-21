@@ -106,6 +106,8 @@ const tierNames = Object.fromEntries(sprints.map((s) => [s.index, s.name]));
 
   const params = new URLSearchParams(location.search);
   const tier = params.get('tier') ?? '';
+  const monthParam = params.get('month') ?? '';
+  const month = /^\d{4}-(0[1-9]|1[0-2])$/.test(monthParam) ? monthParam : '';
   const ctx = document.getElementById('tier-context')!;
   const tierNames = JSON.parse(ctx.dataset.tiers ?? '{}') as Record<string, string>;
   if (tierNames[tier]) {
@@ -160,6 +162,7 @@ const tierNames = Object.fromEntries(sprints.map((s) => [s.index, s.name]));
     const config: Record<string, string> = { layout: 'month_view', theme: 'light', useSlotsViewOnSmallScreen: 'true' };
     if (OBJECTIVE_BY_TIER[tier]) config.objective = OBJECTIVE_BY_TIER[tier];
     if (tierNames[tier]) config.notes = `Interested in: ${tierNames[tier]}`;
+    if (month) config.month = month;
 
     ns('inline', { elementOrSelector: '#cal-inline', calLink, config });
     ns('ui', {
@@ -182,10 +185,15 @@ const tierNames = Object.fromEntries(sprints.map((s) => [s.index, s.name]));
     ns('on', { action: 'bookingSuccessful', callback: done });
 
     // If the embed fails (blocked script, network), fall back to the hosted page.
+    const fallbackParams = new URLSearchParams();
+    if (tier) fallbackParams.set('notes', 'Interested in: ' + (tierNames[tier] ?? ''));
+    if (month) fallbackParams.set('month', month);
+    const fallbackQuery = fallbackParams.size ? `?${fallbackParams}` : '';
+
     setTimeout(() => {
       const loader = document.getElementById('cal-loading');
       if (loader) {
-        loader.innerHTML = `<div><p class="text-[0.95rem] text-ink-2">The calendar is taking a while to load.</p><a class="btn btn-ink mt-5" data-cta="cal-fallback" href="https://cal.com/${calLink}${tier ? `?notes=${encodeURIComponent('Interested in: ' + (tierNames[tier] ?? ''))}` : ''}">Open the booking page</a></div>`;
+        loader.innerHTML = `<div><p class="text-[0.95rem] text-ink-2">The calendar is taking a while to load.</p><a class="btn btn-ink mt-5" data-cta="cal-fallback" href="https://cal.com/${calLink}${fallbackQuery}">Open the booking page</a></div>`;
       }
     }, 12000);
   }

@@ -32,7 +32,7 @@ npm run deploy       # build + wrangler pages deploy
 | Booking webhook → email / Slack / Telegram | `functions/api/cal-webhook.ts` |
 | Contact endpoint (Resend) | `functions/api/contact.ts` |
 
-The "1 sprint slot open for …" line defaults to next month at build time. Set `site.slotMonth` / `site.slotsOpen` in `site.ts` to pin it.
+The availability line ("January is full · 1 sprint slot open in February") is set by hand in `site.ts`: `bookedMonth` (optional), `slotMonth`, `slotsOpen`, and `slotMonthKey` (`YYYY-MM`), which makes the month a link to `/book?month=…` that opens the calendar on that month. Set `slotMonth` to `null` to hide the line.
 
 ## Before launch
 

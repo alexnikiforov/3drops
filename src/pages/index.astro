@@ -18,6 +18,7 @@ const steps = [
   { n: '03', t: 'Traced', d: 'Each step logged: who, what, when.', ms: 5200 },
 ];
 const pad = (n: number) => String(n).padStart(2, '0');
+const slotHref = site.slotMonthKey ? `/book?month=${site.slotMonthKey}` : '/book';
 ---
 
 <Base jsonLd={homeSchema()}>
@@ -43,7 +44,10 @@ const pad = (n: number) => String(n).padStart(2, '0');
           {site.slotMonth && (
             <p class="meta mt-10 flex items-center gap-3 lg:mt-14">
               <span class="hero-live" aria-hidden="true"></span>
-              <span><span class="text-text">{site.slotsOpen} sprint slot</span> open for {site.slotMonth}</span>
+              <span>
+                {site.bookedMonth && <>{site.bookedMonth} is full · </>}<span class="text-text">{site.slotsOpen} sprint slot</span> open in{' '}
+                <a href={slotHref} class="link" data-cta="hero-slot">{site.slotMonth}</a>
+              </span>
             </p>
           )}
         </div>
@@ -365,7 +369,10 @@ const pad = (n: number) => String(n).padStart(2, '0');
           {site.slotMonth && (
             <p class="meta mt-8 flex items-center gap-3 text-ink">
               <span class="text-accent-2" aria-hidden="true">■</span>
-              {site.slotsOpen} sprint slot open for {site.slotMonth}
+              <span>
+                {site.bookedMonth && <>{site.bookedMonth} is full · </>}{site.slotsOpen} sprint slot open in{' '}
+                <a href={slotHref} class="link" data-cta="final-slot">{site.slotMonth}</a>
+              </span>
             </p>
           )}
         </div>

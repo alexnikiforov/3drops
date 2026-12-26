@@ -7,7 +7,7 @@ import SectionHead from '../components/SectionHead.astro';
 import RouteDiagram from '../components/RouteDiagram.astro';
 import CaseStudies from '../components/react/CaseStudies.tsx';
 import {
-  site, credibility, faults, evidence, workflows, route, principals, team, sprints, pricingNote,
+  site, credibility, faults, evidence, workflows, route, principals, team, weeks, sprints, pricingNote,
   cases, principles, turnDown, continuity, faq,
 } from '../data/site';
 import { homeSchema } from '../lib/schema';
@@ -35,7 +35,7 @@ const slotHref = site.slotMonthKey ? `/book?month=${site.slotMonthKey}` : '/book
             Your workflow, <span class="whitespace-nowrap text-accent">re&#8209;routed.</span>
           </h1>
           <p class="mt-6 max-w-[34rem] text-[1.05rem] leading-relaxed text-text-2 sm:text-lg">
-            {team.Word} principals rebuild one tangled process into a traced production system in your cloud. Live in 8&nbsp;weeks, at a fixed price.
+            {team.Word} principals rebuild one tangled process into a traced production system in your cloud. Live in {weeks.live}&nbsp;weeks, at a fixed price.
           </p>
           <div class="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3 lg:mt-10">
             <a href="/book" class="btn btn-primary" data-cta="hero-primary">Book a {site.callLength} fit call <span class="arr" aria-hidden="true">→</span></a>
@@ -142,7 +142,7 @@ const slotHref = site.slotMonthKey ? `/book?month=${site.slotMonthKey}` : '/book
     <section id="how-it-works" aria-labelledby="how-title" class="tone-dark section">
       <div class="wrap">
         <SectionHead index="02" label="How it works" titleId="how-title">
-          <Fragment slot="title">One workflow. Two sprints. Live in 8 weeks.</Fragment>
+          <Fragment slot="title">One workflow. Two sprints. Live in {weeks.live} weeks.</Fragment>
           <p class="lede">We keep the first engagement to a single workflow so it can reach production while your security review and vendor onboarding run alongside it.</p>
         </SectionHead>
 

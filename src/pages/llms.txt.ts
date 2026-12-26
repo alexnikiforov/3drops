@@ -1,11 +1,11 @@
 import type { APIRoute } from 'astro';
-import { site, team, principals, sprints, cases, principles, faq, credibility, workflows, route, turnDown, continuity } from '../data/site';
+import { site, team, weeks, principals, sprints, cases, principles, faq, credibility, workflows, route, turnDown, continuity } from '../data/site';
 
 export const GET: APIRoute = () => {
   const lines = [
     `# ${site.name}`,
     '',
-    `> ${site.name} is a principal-led product and engineering studio for Australian lenders and fintechs. ${team.Word} senior principals (${principals.map((p) => `a ${p.shortRole}`).join(', ').replace(/, ([^,]*)$/, ' and $1')}) take one tangled business workflow, such as document intake, team-to-team handoffs or decision preparation, and rebuild it as a traced production system in the client's own cloud. Engagements are fixed-scope and fixed-price: a 2-week Blueprint, then a 6-week Production Pilot, so one workflow is live about 8 weeks from kickoff. Deepest experience: regulated fintech (lending, broker platforms, banking, collections). Every AI step ends in a human decision and an audit log entry.`,
+    `> ${site.name} is a principal-led product and engineering studio for Australian lenders and fintechs. ${team.Word} senior principals (${principals.map((p) => `a ${p.shortRole}`).join(', ').replace(/, ([^,]*)$/, ' and $1')}) take one tangled business workflow, such as document intake, team-to-team handoffs or decision preparation, and rebuild it as a traced production system in the client's own cloud. Engagements are fixed-scope and fixed-price: a ${weeks.blueprint}-week Blueprint, then a ${weeks.pilot}-week Production Pilot, so one workflow is live about ${weeks.live} weeks (one quarter) from kickoff. Deepest experience: regulated fintech (lending, broker platforms, banking, collections). Every AI step ends in a human decision and an audit log entry.`,
     '',
     `- [Website](${site.url}/): overview of the approach, pricing, track record, principals and FAQ`,
     `- [Book a ${site.callLength} fit call](${site.url}/book): booking with ${team.all} principals`,

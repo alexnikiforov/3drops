@@ -3,7 +3,7 @@
 import Base from '../layouts/Base.astro';
 import Logo from '../components/Logo.astro';
 import RouteDiagram from '../components/RouteDiagram.astro';
-import { sprints } from '../data/site';
+import { sprints, weeks } from '../data/site';
 ---
 <Base title="OG card" path="/og-card" noindex>
   <div id="card" class="relative grid h-[630px] w-[1200px] grid-cols-[520px_1fr] overflow-hidden bg-bg tone-dark">
@@ -14,7 +14,7 @@ import { sprints } from '../data/site';
         <h1 class="mt-6 text-[84px] leading-[1] font-semibold tracking-[-0.035em]">Your workflow, <span class="text-accent">re&#8209;routed.</span></h1>
       </div>
       <p class="flex gap-3 font-mono text-[15px] tracking-[0.08em] whitespace-nowrap text-text-2 uppercase">
-        <span>Live in 8 weeks</span><span>·</span>
+        <span>Live in {weeks.live} weeks</span><span>·</span>
         {sprints.slice(0, 2).map((s) => <span class="text-text">{s.price.replace('From ', '')}</span>)}
       </p>
     </div>

@@ -2,12 +2,12 @@
 import Base from '../layouts/Base.astro';
 import Logo from '../components/Logo.astro';
 import Portrait from '../components/Portrait.astro';
-import { site, principals, team, objectives, budgets, sprints } from '../data/site';
+import { site, principals, team, weeks, objectives, budgets, sprints } from '../data/site';
 
 const steps = [
   { t: `30 minutes, ${team.all} principals`, d: `${principals.map((p) => `${p.name.split(' ')[0]} (${p.shortRole.toLowerCase()})`).join(team.count > 2 ? ', ' : ' and ')} join together, so you get every view in one call.` },
   { t: 'Bring one workflow', d: 'Walk us through the process your team works around: where documents come in, who re-keys what, where decisions get made and what the core can’t do.' },
-  { t: 'An honest assessment', d: 'We tell you on the call whether a 2-week Blueprint makes sense, which number it would target, and what it would cost. If it doesn’t fit, we say so.' },
+  { t: 'An honest assessment', d: `We tell you on the call whether a ${weeks.blueprint}-week Blueprint makes sense, which number it would target, and what it would cost. If it doesn’t fit, we say so.` },
   { t: 'No sales sequence', d: 'No automated follow-ups. If you want a proposal, you get a fixed quote in writing within 48 hours.' },
 ];
 
@@ -16,7 +16,7 @@ const tierNames = Object.fromEntries(sprints.map((s) => [s.index, s.name]));
 
 <Base
   title="Book a 30-min fit call · 3drops"
-  description={`Book a 30-minute fit call with ${principals.map((p) => p.name).join(' and ')}. Bring one workflow and get an honest product and architecture view of whether a 2-week Blueprint makes sense.`}
+  description={`Book a 30-minute fit call with ${principals.map((p) => p.name).join(' and ')}. Bring one workflow and get an honest product and architecture view of whether a ${weeks.blueprint}-week Blueprint makes sense.`}
   path="/book"
 >
   <header class="border-b border-line">

@@ -39,6 +39,9 @@ export const team = {
   names: firstNames.length > 1 ? `${firstNames.slice(0, -1).join(', ')} and ${firstNames.at(-1)}` : firstNames[0],
 };
 
+// Engagement timeline: change here and every page, FAQ and the OG card follow.
+export const weeks = { blueprint: 3, pilot: 9, live: 12 };
+
 export const site = {
   name: '3drops',
   legalName: '3drops',
@@ -47,7 +50,7 @@ export const site = {
   email: 'hello@3drops.agency',
   title: '3drops · We re-route the workflows Australian lenders run on',
   description:
-    `${team.Word} principals, product and architecture, rebuild one tangled workflow at an Australian lender or fintech into a traceable production system in your cloud. A 2-week Blueprint, then a 6-week Pilot: live 8 weeks from kickoff. Fixed scope, fixed price, from A$10,000 ex GST.`,
+    `${team.Word} principals, product and architecture, rebuild one tangled workflow at an Australian lender or fintech into a traceable production system in your cloud. A ${weeks.blueprint}-week Blueprint, then a ${weeks.pilot}-week Pilot: live ${weeks.live} weeks from kickoff. Fixed scope, fixed price, from A$10,000 ex GST.`,
   tagline: 'Your workflow, re-routed.',
   // Shown in the footer and the continuity block. Change here when a Sydney presence exists.
   location: 'Kyiv, Ukraine · Working with Sydney',
@@ -143,17 +146,17 @@ export const workflows = [
 
 export const route = [
   {
-    week: 'Week 0 to 2',
+    week: `Week 0 to ${weeks.blueprint}`,
     title: 'Blueprint',
     text: 'We map one workflow end to end, measure where time and risk go, and agree the number the Pilot has to move. You get the target architecture, a clickable prototype and a fixed quote.',
   },
   {
-    week: 'Week 2 to 8',
+    week: `Week ${weeks.blueprint} to ${weeks.live}`,
     title: 'Pilot',
     text: 'We build the re-routed workflow inside your cloud and put it in front of real users. Every AI step ends in a human decision and a log entry.',
   },
   {
-    week: 'Week 8 onward',
+    week: `Week ${weeks.live} onward`,
     title: 'Retainer, if you want it',
     text: 'We tune what shipped, take on the next workflow and retire the legacy pieces around it, or hand everything to your team.',
   },
@@ -178,7 +181,7 @@ export const sprints: Sprint[] = [
   {
     index: '01',
     name: 'Blueprint',
-    term: '2 weeks',
+    term: `${weeks.blueprint} weeks`,
     price: 'From A$10,000',
     priceValue: 10000,
     pitch: 'Know exactly what to build, what it will move and what it will cost, before you commit an engineering budget.',
@@ -196,7 +199,7 @@ export const sprints: Sprint[] = [
   {
     index: '02',
     name: 'Production Pilot',
-    term: '6 weeks',
+    term: `${weeks.pilot} weeks`,
     price: 'From A$40,000',
     priceValue: 40000,
     pitch: 'One re-routed workflow, live in your cloud with real users, measured against the number from the Blueprint.',
@@ -289,11 +292,11 @@ export const continuity = {
 
 export const faq = [
   {
-    q: 'Is 8 weeks to production realistic for a regulated company?',
-    a: 'For one workflow, yes. The Blueprint keeps the scope to a single workflow and fixes the target number, and your vendor onboarding and security review run in parallel with it. What takes longer is usually the rollout across teams, and that is a decision you make with a working system in hand.',
+    q: `Is ${weeks.live} weeks to production realistic for a regulated company?`,
+    a: 'For one workflow, yes: one quarter from kickoff to real users. The Blueprint keeps the scope to a single workflow and fixes the target number, and your vendor onboarding and security review run alongside it. The clock starts once access to your cloud and data is in place, and public holidays and the Christmas shutdown do not count against it. What takes longer is usually the rollout across teams, and that is a decision you make with a working system in hand.',
   },
   {
-    q: `How do ${team.word} people ship a production Pilot in 6 weeks?`,
+    q: `How do ${team.word} people ship a production Pilot in ${weeks.pilot} weeks?`,
     a: 'By keeping it narrow. The Blueprint fixes one workflow, the systems it touches and the number it has to move, so nothing is discovered mid-build. We reuse proven patterns for integration, review queues and audit logs instead of designing them from scratch, and we use AI-assisted engineering under the same review as any other code. What the Pilot does not include is written into the quote: no core replacement, no second workflow, no rollout beyond the first users.',
   },
   {
@@ -377,11 +380,11 @@ export const partner = {
   economics: {
     lede: 'One client, following the route on the main page. Prices in AUD, excluding GST.',
     lines: [
-      { label: 'Blueprint', term: '2 weeks', value: 'A$10,000' },
-      { label: 'Production Pilot', term: '6 weeks, less the Blueprint credit', value: 'from A$30,000' },
+      { label: 'Blueprint', term: `${weeks.blueprint} weeks`, value: 'A$10,000' },
+      { label: 'Production Pilot', term: `${weeks.pilot} weeks, less the Blueprint credit`, value: 'from A$30,000' },
       { label: 'Principal Retainer', term: '3-month minimum', value: 'A$45,000' },
     ],
-    total: { label: 'First five months with one client', value: 'from A$85,000' },
+    total: { label: 'First six months with one client', value: 'from A$85,000' },
     note: 'The Blueprint fee is credited in full against the Pilot, so the Pilot line shows what the client pays on top. We run one client at a time.',
   },
   first90: [

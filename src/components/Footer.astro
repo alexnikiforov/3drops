@@ -1,13 +1,13 @@
 ---
 import Logo from './Logo.astro';
-import { site, nav, sprints, principals, team } from '../data/site';
+import { site, nav, sprints, principals, team, weeks } from '../data/site';
 ---
 <footer class="tone-dark border-t border-line">
   <div class="wrap grid gap-12 py-16 md:grid-cols-2 lg:grid-cols-12 lg:gap-8 lg:py-24">
     <div class="lg:col-span-5">
       <a href="/" aria-label="3drops home"><Logo /></a>
       <p class="mt-6 max-w-[40ch] text-text-2">
-        {team.Word} principals, product and architecture, rebuild one tangled workflow into a traced production system in your cloud. Fixed scope, fixed price, live in 8 weeks.
+        {team.Word} principals, product and architecture, rebuild one tangled workflow into a traced production system in your cloud. Fixed scope, fixed price, live in {weeks.live} weeks.
       </p>
     </div>
 

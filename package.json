@@ -8,6 +8,8 @@
     "build": "astro build",
     "preview": "astro preview",
     "og": "node scripts/og.mjs",
+    "portraits": "node scripts/portraits.mjs",
+    "icons": "node scripts/icons.mjs",
     "check": "astro check && tsc -p functions",
     "pages:dev": "wrangler pages dev",
     "deploy": "astro build && wrangler pages deploy"

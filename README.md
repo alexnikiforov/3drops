@@ -13,6 +13,8 @@ npm run build        # → dist/
 npm run preview
 npm run check        # astro check + Functions typecheck
 npm run og           # regenerate public/og.png from /og-card (needs `npm run preview` running)
+npm run portraits    # assets/portraits/<id>.* → public/img/team/<id>.jpg (6:7, toned)
+npm run icons        # favicon.svg, favicon-32, apple-touch-icon, icon-512 from the logo mark
 npm run pages:dev    # build output + Functions locally via wrangler
 npm run deploy       # build + wrangler pages deploy
 ```
@@ -32,15 +34,15 @@ npm run deploy       # build + wrangler pages deploy
 | Booking webhook → email / Slack / Telegram | `functions/api/cal-webhook.ts` |
 | Contact endpoint (Resend) | `functions/api/contact.ts` |
 
-The availability line ("January is full · 1 sprint slot open in February") is set by hand in `site.ts`: `bookedMonth` (optional), `slotMonth`, `slotsOpen`, and `slotMonthKey` (`YYYY-MM`), which makes the month a link to `/book?month=…` that opens the calendar on that month. Set `slotMonth` to `null` to hide the line.
+The availability line ("1 sprint slot open in February") is set by hand in `site.ts`: `bookedMonth` (optional), `slotMonth`, `slotsOpen`, and `slotMonthKey` (`YYYY-MM`), which makes the month a link to `/book?month=…` that opens the calendar on that month. Set `slotMonth` to `null` to hide the line.
 
 ## Before launch
 
-1. **Portraits.** Add `public/img/team/oleksandr.jpg` and `public/img/team/andriy.jpg` (portrait 6:7, ~720×840, same grade/background). Until then a typographic placeholder is shown. Then run `npm run og` if you want the faces on the OG card too.
+1. **Portraits.** Source photos live in `assets/portraits/` (`oleksandr.*`, `andriy.*`). `npm run portraits` crops them to 6:7 and tones them to the palette; per-photo framing is in `scripts/portraits.mjs`. Replace Andriy's 200×200 source with a better photo when available.
 2. **Cal.com.** Create a *collective* event (both principals as hosts) at `cal.com/3drops/30min`, or change `site.calLink`. Booking questions (the identifiers must match exactly):
    - `email` (built-in), `company`: "Company URL" (short text, required)
    - `objective`: "Primary objective" (select, required): Legacy Modernization / AI Workflow Integration / 0→1 Regulated MVP / Advisory
-   - `budget`: "Estimated budget range" (select, required): <$10k / $10k–$25k / $25k–$50k / $50k+
+   - `budget`: "Estimated budget range" (select, required): Under A$15k / A$15k to A$40k / A$40k to A$80k / A$80k+ (must match `budgets` in `site.ts`)
    - Optional: under Advanced, require a work email (block free email domains).
    - `/book?tier=01|02|03` pre-fills `objective` and `notes`.
 3. **Webhook.** In Cal.com → Settings → Developer → Webhooks, add `https://3drops.agency/api/cal-webhook`, trigger *Booking Created*, with a secret, and set `CAL_WEBHOOK_SECRET` to the same value.

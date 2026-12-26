@@ -7,7 +7,7 @@ import SectionHead from '../components/SectionHead.astro';
 import RouteDiagram from '../components/RouteDiagram.astro';
 import CaseStudies from '../components/react/CaseStudies.tsx';
 import {
-  site, credibility, faults, evidence, workflows, route, principals, sprints, pricingNote,
+  site, credibility, faults, evidence, workflows, route, principals, team, sprints, pricingNote,
   cases, principles, turnDown, continuity, faq,
 } from '../data/site';
 import { homeSchema } from '../lib/schema';
@@ -30,12 +30,12 @@ const slotHref = site.slotMonthKey ? `/book?month=${site.slotMonthKey}` : '/book
       <div class="hero-grid pointer-events-none absolute inset-0" aria-hidden="true"></div>
       <div class="wrap relative grid min-h-[100svh] content-center gap-12 pt-28 pb-16 md:pt-32 lg:grid-cols-12 lg:gap-x-8 lg:pt-32 lg:pb-20">
         <div class="flex flex-col justify-center lg:col-span-5">
-          <p class="eyebrow"><span class="sq" aria-hidden="true">■</span>Product and architecture for regulated fintech</p>
+          <p class="eyebrow"><span class="sq" aria-hidden="true">■</span>Product and architecture for Australian lenders</p>
           <h1 id="hero-title" class="h1 mt-6">
             Your workflow, <span class="whitespace-nowrap text-accent">re&#8209;routed.</span>
           </h1>
           <p class="mt-6 max-w-[34rem] text-[1.05rem] leading-relaxed text-text-2 sm:text-lg">
-            Two principals rebuild one tangled process into a traced production system in your cloud. Live in 8&nbsp;weeks, at a fixed price.
+            {team.Word} principals rebuild one tangled process into a traced production system in your cloud. Live in 8&nbsp;weeks, at a fixed price.
           </p>
           <div class="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3 lg:mt-10">
             <a href="/book" class="btn btn-primary" data-cta="hero-primary">Book a {site.callLength} fit call <span class="arr" aria-hidden="true">→</span></a>
@@ -229,7 +229,7 @@ const slotHref = site.slotMonthKey ? `/book?month=${site.slotMonthKey}` : '/book
             </li>
           ))}
         </ol>
-        <p class="meta mt-8 max-w-[90ch] leading-relaxed normal-case tracking-[0.02em]">All prices in USD. The Blueprint fee is credited in full against the Pilot. Final scope and quote are fixed in writing before kickoff.</p>
+        <p class="meta mt-8 max-w-[90ch] leading-relaxed normal-case tracking-[0.02em]">{site.priceNote} The Blueprint fee is credited in full against the Pilot. Final scope and quote are fixed in writing before kickoff.</p>
       </div>
     </section>
 
@@ -266,13 +266,13 @@ const slotHref = site.slotMonthKey ? `/book?month=${site.slotMonthKey}` : '/book
     <section id="principals" aria-labelledby="principals-title" class="tone-dark section">
       <div class="wrap">
         <SectionHead index="06" label="Principals" titleId="principals-title">
-          <Fragment slot="title">The two people on the call are the two people in your repo.</Fragment>
+          <Fragment slot="title">The {team.word} people on the call are the {team.word} people in your repo.</Fragment>
           <p class="lede">No account managers and no junior handoffs. Product and architecture decisions are made by the people who own them.</p>
         </SectionHead>
 
-        <div class="mt-16 grid gap-6 lg:mt-20 lg:grid-cols-2 lg:gap-8">
+        <div class:list={['mt-16 grid gap-6 lg:mt-20 lg:gap-8', team.count > 2 ? 'lg:grid-cols-3' : 'lg:grid-cols-2']}>
           {principals.map((p, i) => (
-            <article class="reveal card card-hover grid gap-6 p-6 sm:grid-cols-[12rem_minmax(0,1fr)] sm:gap-8 sm:p-8 lg:grid-cols-1 xl:grid-cols-[13rem_minmax(0,1fr)]">
+            <article class:list={['reveal card card-hover grid gap-6 p-6 sm:grid-cols-[12rem_minmax(0,1fr)] sm:gap-8 sm:p-8 lg:grid-cols-1', team.count <= 2 && 'xl:grid-cols-[13rem_minmax(0,1fr)]']}>
               <Portrait src={p.photo} initials={p.initials} alt={`Portrait of ${p.name}`} variant={i} class="max-w-[13rem]" />
               <div class="flex flex-col">
                 <p class="meta">[{pad(i + 1)}] {p.shortRole}</p>
@@ -360,7 +360,7 @@ const slotHref = site.slotMonthKey ? `/book?month=${site.slotMonthKey}` : '/book
           <p class="eyebrow"><span class="idx">[09]</span><span class="sq" aria-hidden="true">■</span><span>Next step</span></p>
           <h2 id="final-title" class="h2 mt-8 max-w-[16ch]">Bring one workflow to the call.</h2>
           <p class="mt-6 max-w-[48ch] text-lg leading-relaxed text-ink-2">
-            A {site.callLength} call with Alex and Andriy. Walk us through the process your team works around. You leave with an honest view of whether a Blueprint makes sense, and what it would cost.
+            A {site.callLength} call with {team.names}. Walk us through the process your team works around. You leave with an honest view of whether a Blueprint makes sense, and what it would cost.
           </p>
           <div class="mt-10 flex flex-wrap items-center gap-x-6 gap-y-4">
             <a href="/book" class="btn btn-ink" data-cta="final-primary">Book a {site.callLength} fit call <span class="arr" aria-hidden="true">→</span></a>

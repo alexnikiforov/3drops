@@ -1,17 +1,17 @@
 import type { APIRoute } from 'astro';
-import { site, principals, sprints, cases, principles, faq, credibility, workflows, route, turnDown, continuity } from '../data/site';
+import { site, team, principals, sprints, cases, principles, faq, credibility, workflows, route, turnDown, continuity } from '../data/site';
 
 export const GET: APIRoute = () => {
   const lines = [
     `# ${site.name}`,
     '',
-    `> ${site.name} is a principal-led product and engineering studio. Two senior principals (a Product Director and a Principal Architect) take one tangled business workflow, such as document intake, team-to-team handoffs or decision preparation, and rebuild it as a traced production system in the client's own cloud. Engagements are fixed-scope and fixed-price: a 2-week Blueprint, then a 6-week Production Pilot, so one workflow is live about 8 weeks from kickoff. Deepest experience: regulated fintech (lending, broker platforms, banking, collections). Every AI step ends in a human decision and an audit log entry.`,
+    `> ${site.name} is a principal-led product and engineering studio for Australian lenders and fintechs. ${team.Word} senior principals (${principals.map((p) => `a ${p.shortRole}`).join(', ').replace(/, ([^,]*)$/, ' and $1')}) take one tangled business workflow, such as document intake, team-to-team handoffs or decision preparation, and rebuild it as a traced production system in the client's own cloud. Engagements are fixed-scope and fixed-price: a 2-week Blueprint, then a 6-week Production Pilot, so one workflow is live about 8 weeks from kickoff. Deepest experience: regulated fintech (lending, broker platforms, banking, collections). Every AI step ends in a human decision and an audit log entry.`,
     '',
     `- [Website](${site.url}/): overview of the approach, pricing, track record, principals and FAQ`,
-    `- [Book a ${site.callLength} fit call](${site.url}/book): booking with both principals`,
+    `- [Book a ${site.callLength} fit call](${site.url}/book): booking with ${team.all} principals`,
     `- [Email](mailto:${site.email})`,
-    `- Location: ${site.location}; works with clients in the United States, Australia/APAC, the United Kingdom and Western Europe`,
-    '- Language: English',
+    `- Location: ${site.location}. Primary market: Australia. Also works with clients in New Zealand, the United Kingdom, Western Europe and the United States`,
+    '- Language: English (Australian)',
     '',
     '## Who it is for',
     '',
@@ -27,7 +27,7 @@ export const GET: APIRoute = () => {
     '',
     ...workflows.map((w) => `- ${w.name}. Replaces: ${w.replaces}. Measured by: ${w.measure}.`),
     '',
-    '## Engagements (prices in USD)',
+    '## Engagements (prices in AUD, excluding GST)',
     '',
     ...sprints.flatMap((s) => [
       `### ${s.index} · ${s.name}`,

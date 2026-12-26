@@ -28,7 +28,7 @@ export function homeSchema() {
     slogan: site.tagline,
     address: { '@type': 'PostalAddress', addressLocality: 'Kyiv', addressCountry: 'UA' },
     areaServed: site.areaServed,
-    knowsAbout: ['Workflow automation', 'AI workflow integration', 'Legacy system modernization', 'Regulated fintech', 'Lending platforms', 'KYC/AML', 'Core banking', 'Product ownership', 'Enterprise architecture'],
+    knowsAbout: ['Workflow automation', 'AI workflow integration', 'Legacy system modernisation', 'Australian lending', 'Australian Privacy Principles', 'Regulated fintech', 'Lending platforms', 'KYC/AML', 'Core banking', 'Product ownership', 'Enterprise architecture'],
     founder: principals.map((p) => ({ '@id': `${site.url}/#${p.id}` })),
     sameAs: [site.linkedinCompany],
     hasOfferCatalog: {
@@ -49,12 +49,13 @@ export function homeSchema() {
     areaServed: site.areaServed,
     offers: {
       '@type': 'Offer',
-      priceCurrency: 'USD',
+      priceCurrency: site.currency,
       url: `${site.url}/book`,
       priceSpecification: {
         '@type': 'UnitPriceSpecification',
         price: s.priceValue,
-        priceCurrency: 'USD',
+        priceCurrency: site.currency,
+        valueAddedTaxIncluded: false,
         ...(s.priceUnit ? { unitCode: 'MON', referenceQuantity: { '@type': 'QuantitativeValue', value: 1, unitCode: 'MON' } } : { minPrice: s.priceValue }),
       },
     },
@@ -73,7 +74,7 @@ export function homeSchema() {
     url: site.url,
     name: site.name,
     publisher: { '@id': orgId },
-    inLanguage: 'en',
+    inLanguage: 'en-AU',
   };
 
   return [org, website, ...people.map((p) => ({ '@context': 'https://schema.org', ...p })), ...services, faqPage];

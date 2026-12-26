@@ -1,22 +1,64 @@
 // Single source of truth for copy, pricing and people.
 // Used by the pages, JSON-LD, /llms.txt and the OG card.
 
+export const principals = [
+  {
+    id: 'oleksandr',
+    name: 'Alex Nikiforov',
+    initials: 'AN',
+    role: 'Co-Founder, Product Director & Principal Product Owner',
+    shortRole: 'Product Director',
+    photo: '/img/team/oleksandr.jpg',
+    linkedin: 'https://www.linkedin.com/in/nkfrv/',
+    bio: '12+ years leading complex B2B and regulated financial products, from 0 to 1 and at scale. Former Senior Partner at Dynamoney (formerly Grow Finance, Sydney), where he led product for the broker portal and lending platform, and early product lead at Respaid (Paris, Y Combinator). Also US healthcare and APAC wealth platforms. Pairs commercial product strategy and regulatory framing (KYC/AML) with hands-on prototyping.',
+    tags: ['Product strategy', 'Product ownership', 'Regulated workflows', 'Prototyping'],
+    knowsAbout: ['Product strategy', 'Product ownership', 'KYC/AML workflows', 'Regulated financial products', 'Lending platforms', 'Prototyping'],
+  },
+  {
+    id: 'andriy',
+    name: 'Andriy Zherdiy',
+    initials: 'AZ',
+    role: 'Co-Founder, Principal Systems & Full-Stack Architect',
+    shortRole: 'Principal Architect',
+    photo: '/img/team/andriy.jpg',
+    linkedin: 'https://www.linkedin.com/in/andriy-zherdiy',
+    bio: '19+ years in software engineering across core banking, enterprise logistics and high-scale web platforms (GlobalLogic, Lohika, Luxoft, UNITY-BARS). Specialist in moving legacy .NET and Oracle systems to cloud-native microservices, architecting React and Angular micro-frontends, and taking AI integrations from first prototype to production.',
+    tags: ['System architecture', 'Legacy modernisation', 'AI and API integration', '.NET, React, AWS'],
+    knowsAbout: ['System architecture', 'Legacy modernisation', '.NET', 'React', 'Angular', 'AWS', 'Micro-frontends', 'Core banking', 'AI integration'],
+  },
+];
+
+// Team size drives the copy ("Two principals", "both principals"), so a third partner is a data change.
+const numberWords = ['No', 'One', 'Two', 'Three', 'Four', 'Five'];
+const firstNames = principals.map((p) => p.name.split(' ')[0]);
+export const team = {
+  count: principals.length,
+  Word: numberWords[principals.length] ?? String(principals.length),
+  word: (numberWords[principals.length] ?? String(principals.length)).toLowerCase(),
+  all: principals.length === 2 ? 'both' : 'all',
+  names: firstNames.length > 1 ? `${firstNames.slice(0, -1).join(', ')} and ${firstNames.at(-1)}` : firstNames[0],
+};
+
 export const site = {
   name: '3drops',
   legalName: '3drops',
   url: 'https://3drops.agency',
   domain: '3drops.agency',
   email: 'hello@3drops.agency',
-  title: '3drops · We re-route the workflows regulated fintech runs on',
+  title: '3drops · We re-route the workflows Australian lenders run on',
   description:
-    'Two principals, product and architecture, rebuild one tangled workflow into a traceable production system in your cloud. A 2-week Blueprint, then a 6-week Pilot: live 8 weeks from kickoff. Fixed scope, fixed price, from $6,500.',
+    `${team.Word} principals, product and architecture, rebuild one tangled workflow at an Australian lender or fintech into a traceable production system in your cloud. A 2-week Blueprint, then a 6-week Pilot: live 8 weeks from kickoff. Fixed scope, fixed price, from A$10,000 ex GST.`,
   tagline: 'Your workflow, re-routed.',
-  location: 'Kyiv, Ukraine (UTC+2)',
-  areaServed: ['US', 'AU', 'GB', 'EU'],
+  // Shown in the footer and the continuity block. Change here when a Sydney presence exists.
+  location: 'Kyiv, Ukraine · Working with Sydney',
+  // AU first. Other markets stay in structured data only, not in page copy.
+  areaServed: ['AU', 'NZ', 'GB', 'EU', 'US'],
+  currency: 'AUD',
+  priceNote: 'All prices in AUD, excluding GST.',
   // Real availability, set by hand. Set slotMonth to null to hide the line.
   // bookedMonth: optional fully booked month shown before the open one.
   // slotMonthKey (YYYY-MM) opens the booking calendar on that month.
-  bookedMonth: 'January' as string | null,
+  bookedMonth: null as string | null,
   slotMonth: 'February' as string | null,
   slotMonthKey: '2027-02' as string | null,
   slotsOpen: 1,
@@ -61,7 +103,7 @@ export const credibility = [
   },
   {
     figure: '.NET→AWS',
-    note: 'Enterprise modernization',
+    note: 'Enterprise modernisation',
     label: 'Legacy cores moved to the cloud while the business ran on them',
     text: '.NET and Oracle platforms rebuilt as cloud microservices and React micro-frontends, so several teams could ship in parallel.',
   },
@@ -79,14 +121,14 @@ export const faults = [
 // External evidence for the problem statement. Keep the sources attached.
 export const evidence = [
   {
-    figure: '12%',
-    text: 'of North American lenders in a McKinsey and IACPM study had deployed a generative AI use case in credit.',
-    source: 'McKinsey and IACPM, 2025',
+    figure: '64%',
+    text: 'of Australian banking leaders say legacy infrastructure holds back what they can deliver to customers.',
+    source: 'AFR Intelligence, 2025',
   },
   {
-    figure: '68%',
-    text: 'of US lenders in Celent’s survey named a core system that cannot connect to new data and decisioning as their top reason to invest.',
-    source: 'Celent, 2025',
+    figure: '58%',
+    text: 'of Australian financial institutions surveyed plan to modernise or replace their loan servicing systems.',
+    source: 'Pennant Lending Modernisation Survey, 2025',
   },
 ];
 
@@ -117,33 +159,6 @@ export const route = [
   },
 ];
 
-export const principals = [
-  {
-    id: 'oleksandr',
-    name: 'Alex Nikiforov',
-    initials: 'ON',
-    role: 'Co-Founder, Product Director & Principal Product Owner',
-    shortRole: 'Product Director',
-    photo: '/img/team/oleksandr.jpg',
-    linkedin: 'https://www.linkedin.com/in/nkfrv/',
-    bio: '12+ years leading complex B2B and regulated financial products, from 0 to 1 and at scale. Former Senior Partner at Dynamoney (formerly Grow Finance, Sydney), where he led product for the broker portal and lending platform, and early product lead at Respaid (Paris, Y Combinator). Also US healthcare and APAC wealth platforms. Pairs commercial product strategy and regulatory framing (KYC/AML) with hands-on prototyping.',
-    tags: ['Product strategy', 'Product ownership', 'Regulated workflows', 'Prototyping'],
-    knowsAbout: ['Product strategy', 'Product ownership', 'KYC/AML workflows', 'Regulated financial products', 'Lending platforms', 'Prototyping'],
-  },
-  {
-    id: 'andriy',
-    name: 'Andriy Zherdiy',
-    initials: 'AZ',
-    role: 'Co-Founder, Principal Systems & Full-Stack Architect',
-    shortRole: 'Principal Architect',
-    photo: '/img/team/andriy.jpg',
-    linkedin: 'https://www.linkedin.com/in/andriy-zherdiy',
-    bio: '19+ years in software engineering across core banking, enterprise logistics and high-scale web platforms (GlobalLogic, Lohika, Luxoft, UNITY-BARS). Specialist in moving legacy .NET and Oracle systems to cloud-native microservices, architecting React and Angular micro-frontends, and taking AI integrations from first prototype to production.',
-    tags: ['System architecture', 'Legacy modernization', 'AI and API integration', '.NET, React, AWS'],
-    knowsAbout: ['System architecture', 'Legacy modernization', '.NET', 'React', 'Angular', 'AWS', 'Micro-frontends', 'Core banking', 'AI integration'],
-  },
-];
-
 export type Sprint = {
   index: string;
   name: string;
@@ -164,8 +179,8 @@ export const sprints: Sprint[] = [
     index: '01',
     name: 'Blueprint',
     term: '2 weeks',
-    price: 'From $6,500',
-    priceValue: 6500,
+    price: 'From A$10,000',
+    priceValue: 10000,
     pitch: 'Know exactly what to build, what it will move and what it will cost, before you commit an engineering budget.',
     deliverables: [
       'Workflow map with time and risk measured at every handoff',
@@ -182,14 +197,15 @@ export const sprints: Sprint[] = [
     index: '02',
     name: 'Production Pilot',
     term: '6 weeks',
-    price: 'From $24,000',
-    priceValue: 24000,
+    price: 'From A$40,000',
+    priceValue: 40000,
     pitch: 'One re-routed workflow, live in your cloud with real users, measured against the number from the Blueprint.',
     deliverables: [
       'Product ownership: sprint planning, QA and release sign-off',
       'Full-stack build: React or Angular, .NET Core or Node, Postgres or SQL Server',
       'LLM and agent steps inside your cloud, with your keys',
       'Role-based access, audit log and a clean handoff to your team',
+      'Your SDLC: pull requests your team reviews, IaC, automated tests, LLM evals and runbooks',
     ],
     cta: 'Discuss a Pilot',
     ctaId: 'tier-pilot',
@@ -198,8 +214,8 @@ export const sprints: Sprint[] = [
     index: '03',
     name: 'Principal Retainer',
     term: 'Monthly, 3-month minimum',
-    price: '$9,500',
-    priceValue: 9500,
+    price: 'A$15,000',
+    priceValue: 15000,
     priceUnit: '/ mo',
     pitch: 'Senior product and architecture leadership for the next workflows, without hiring two executives.',
     deliverables: [
@@ -213,7 +229,7 @@ export const sprints: Sprint[] = [
   },
 ];
 
-export const pricingNote = 'No account managers, no bench and no sales team to fund. Two principals, a fixed scope, and a price you see before the first call.';
+export const pricingNote = `No account managers, no bench and no sales team to fund. ${team.Word} principals, a fixed scope, and a price you see before the first call.`;
 
 export const cases = [
   {
@@ -240,7 +256,7 @@ export const cases = [
   },
   {
     id: 'modernization',
-    title: 'Legacy modernization and core banking',
+    title: 'Legacy modernisation and core banking',
     sector: 'Logistics and banking, EU and Ukraine',
     metric: '.NET to AWS',
     metricLabel: 'microservices and micro-frontends',
@@ -252,7 +268,7 @@ export const cases = [
 ];
 
 export const principles = [
-  { title: 'Your cloud, your keys', text: 'We build inside your repositories and your AWS, Azure or GCP account. Your data never sits on our servers or trains a public model.' },
+  { title: 'Your cloud, your keys', text: 'We build inside your repositories and your AWS, Azure or GCP account, in your Australian region. Your data never sits on our servers or trains a public model.' },
   { title: 'A human decides', text: 'AI drafts, extracts and checks. A named person makes every decision that matters, and each step is logged with who, what and when.' },
   { title: 'Fixed scope, fixed price', text: 'Deliverables, dates and price are agreed in writing before kickoff. No hourly billing.' },
   { title: 'All IP is yours', text: 'Code, specs and documentation transfer to you on payment, with nothing that runs on us.' },
@@ -268,7 +284,7 @@ export const turnDown = [
 
 export const continuity = {
   title: 'Based in Kyiv. Built for continuity.',
-  text: 'We have delivered from Kyiv for teams in Australia, Europe and the US for years without a break. Power and connectivity are redundant. And because every line of code, ticket and document lives in your repositories and cloud from day one, nothing about your project depends on our office.',
+  text: 'We have delivered from Kyiv for Australian lenders for years without a break, including through the AFR Fast 100 growth years at Dynamoney. Power and connectivity are redundant. And because every line of code, ticket and document lives in your repositories and cloud from day one, nothing about your project depends on our office.',
 };
 
 export const faq = [
@@ -277,20 +293,32 @@ export const faq = [
     a: 'For one workflow, yes. The Blueprint keeps the scope to a single workflow and fixes the target number, and your vendor onboarding and security review run in parallel with it. What takes longer is usually the rollout across teams, and that is a decision you make with a working system in hand.',
   },
   {
+    q: `How do ${team.word} people ship a production Pilot in 6 weeks?`,
+    a: 'By keeping it narrow. The Blueprint fixes one workflow, the systems it touches and the number it has to move, so nothing is discovered mid-build. We reuse proven patterns for integration, review queues and audit logs instead of designing them from scratch, and we use AI-assisted engineering under the same review as any other code. What the Pilot does not include is written into the quote: no core replacement, no second workflow, no rollout beyond the first users.',
+  },
+  {
     q: 'How is this different from a dev agency or freelancers?',
-    a: 'Agencies bill hours and leave you to manage scope. We bring product ownership and principal architecture as one accountable unit: the two people who scope the work are the two people who ship it, against a fixed deliverable list and a fixed price.',
+    a: `Agencies bill hours and leave you to manage scope. We bring product ownership and principal architecture as one accountable unit: the ${team.word} people who scope the work are the ${team.word} people who ship it, against a fixed deliverable list and a fixed price.`,
   },
   {
     q: 'Do you only work with lenders?',
-    a: 'No. Regulated fintech is where we have the deepest experience: lending, broker platforms, banking, collections. We also take on workflow and legacy work in logistics, PropTech and HealthTech, where the same problems show up.',
+    a: 'No. Regulated fintech is where we have the deepest experience: non-bank lending, asset and equipment finance, broker platforms, banking and collections. We also take on workflow and legacy work in WealthTech, PropTech and logistics, where the same problems show up.',
   },
   {
     q: 'Where are you based, and how do you handle time zones?',
-    a: 'We work remotely from Kyiv, Ukraine (UTC+2), and keep overlapping live hours with Sydney, Europe and the US East Coast. Power and connectivity are redundant, and all work lives in your systems from day one.',
+    a: 'We work remotely from Kyiv, Ukraine, and keep overlapping live hours with Sydney. Power and connectivity are redundant, and all work lives in your systems from day one.',
   },
   {
     q: 'How do you handle AI data privacy and compliance?',
-    a: 'Deployments run in your cloud with your keys. Your data never trains public models, every AI step ends in a human decision, and every step is written to an audit log your compliance team can read.',
+    a: 'Deployments run in your cloud with your keys. Your data never trains public models, every AI step ends in a human decision, and every step is written to an audit log your compliance team can read. We design for the obligations you already carry, from your Australian Credit Licence to AML/CTF programs under AUSTRAC, so the workflow produces the evidence your auditors ask for.',
+  },
+  {
+    q: 'We are bound by the Australian Privacy Principles. How do you access our data from offshore?',
+    a: 'Your data stays in your cloud, in your Australian region. We work through accounts and access controls you issue and can revoke, on masked or synthetic data by default. Access to production personal information is granted by you, for a named purpose and a set period, and is logged, so cross-border disclosure under APP 8 stays a decision you make and can evidence.',
+  },
+  {
+    q: 'Who do we contract with?',
+    a: 'Each engagement runs under a master services agreement and a statement of work, with an NDA signed before any data is shared and a data processing agreement aligned to the Australian Privacy Principles. Contracting entity, insurance certificates and security questionnaire answers are provided during vendor onboarding, which runs alongside the Blueprint.',
   },
   {
     q: 'Who owns the code, specs and IP?',
@@ -302,5 +330,5 @@ export const faq = [
   },
 ];
 
-export const objectives = ['Re-route a workflow', 'AI step in a workflow', 'Legacy modernization', 'Advisory'];
-export const budgets = ['Under $10k', '$10k to $25k', '$25k to $50k', '$50k+'];
+export const objectives = ['Re-route a workflow', 'AI step in a workflow', 'Legacy modernisation', 'Advisory'];
+export const budgets = ['Under A$15k', 'A$15k to A$40k', 'A$40k to A$80k', 'A$80k+'];

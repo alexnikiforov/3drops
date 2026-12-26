@@ -2,10 +2,10 @@
 import Base from '../layouts/Base.astro';
 import Logo from '../components/Logo.astro';
 import Portrait from '../components/Portrait.astro';
-import { site, principals, objectives, budgets, sprints } from '../data/site';
+import { site, principals, team, objectives, budgets, sprints } from '../data/site';
 
 const steps = [
-  { t: '30 minutes, both principals', d: 'Alex (product) and Andriy (architecture) join together, so you get both views in one call.' },
+  { t: `30 minutes, ${team.all} principals`, d: `${principals.map((p) => `${p.name.split(' ')[0]} (${p.shortRole.toLowerCase()})`).join(team.count > 2 ? ', ' : ' and ')} join together, so you get every view in one call.` },
   { t: 'Bring one workflow', d: 'Walk us through the process your team works around: where documents come in, who re-keys what, where decisions get made and what the core can’t do.' },
   { t: 'An honest assessment', d: 'We tell you on the call whether a 2-week Blueprint makes sense, which number it would target, and what it would cost. If it doesn’t fit, we say so.' },
   { t: 'No sales sequence', d: 'No automated follow-ups. If you want a proposal, you get a fixed quote in writing within 48 hours.' },
@@ -16,7 +16,7 @@ const tierNames = Object.fromEntries(sprints.map((s) => [s.index, s.name]));
 
 <Base
   title="Book a 30-min fit call · 3drops"
-  description="Book a 30-minute fit call with Alex Nikiforov and Andriy Zherdiy. Bring one workflow and get an honest product and architecture view of whether a 2-week Blueprint makes sense."
+  description={`Book a 30-minute fit call with ${principals.map((p) => p.name).join(' and ')}. Bring one workflow and get an honest product and architecture view of whether a 2-week Blueprint makes sense.`}
   path="/book"
 >
   <header class="border-b border-line">
@@ -39,7 +39,7 @@ const tierNames = Object.fromEntries(sprints.map((s) => [s.index, s.name]));
         <span class="flex -space-x-2 empty:hidden">
           {principals.map((p) => <Portrait size="avatar" src={p.photo} initials={p.initials} alt="" eager photoOnly />)}
         </span>
-        <p>With <strong class="font-medium text-text">Alex Nikiforov</strong> and <strong class="font-medium text-text">Andriy Zherdiy</strong></p>
+        <p>With {principals.map((p, i) => <>{i > 0 && (i === principals.length - 1 ? ' and ' : ', ')}<strong class="font-medium text-text">{p.name}</strong></>)}</p>
       </div>
 
       <ol class="mt-8 flex flex-col border-t border-line">
@@ -55,7 +55,7 @@ const tierNames = Object.fromEntries(sprints.map((s) => [s.index, s.name]));
       </ol>
 
       <p class="mt-8 text-[0.9rem] text-text-2">
-        Can’t find a time that works across time zones? Email <a class="link" href={`mailto:${site.email}?subject=Fit%20call`}>{site.email}</a> and we’ll open a slot.
+        Can’t find a time that works for Sydney? Email <a class="link" href={`mailto:${site.email}?subject=Fit%20call`}>{site.email}</a> and we’ll open a slot.
       </p>
     </section>
 
@@ -63,7 +63,7 @@ const tierNames = Object.fromEntries(sprints.map((s) => [s.index, s.name]));
     <section aria-labelledby="cal-title" class="tone-light overflow-hidden border border-line">
       <div class="flex flex-wrap items-center justify-between gap-2 border-b border-rule px-5 py-4 md:px-6">
         <h2 id="cal-title" class="eyebrow"><span class="sq" aria-hidden="true">■</span>Pick a time</h2>
-        <p class="meta">Invites go to both principals</p>
+        <p class="meta">Invites go to {team.all} principals</p>
       </div>
 
       <div id="cal-inline" class="relative min-h-[640px] w-full" data-cal-link={site.calLink} data-cal-origin={site.calOrigin}>

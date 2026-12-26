@@ -330,5 +330,58 @@ export const faq = [
   },
 ];
 
+// /partners: unlisted page for conversations with a prospective Australian co-founder.
+// Public repo: model and roles only. Terms are discussed in person.
+export const partner = {
+  title: 'Sydney-led. Kyiv-built.',
+  lede: 'We are looking for a third principal in Australia: a co-founder who leads our clients in the room, carries the Australian entity and brings their own depth in lending, risk or data.',
+  why: [
+    { title: 'The offer is ready', text: 'A fixed-scope Blueprint and Pilot, prices on the page, a delivery process and a track record built inside an Australian lender.' },
+    { title: 'Buyers want someone local', text: 'Australian lenders buy from people they can meet, call in their own hours and contract with under Australian law. From Kyiv alone, that is the first objection on every call.' },
+    { title: 'Delivery is not the gap', text: 'Product and architecture are covered. What is missing is the principal who owns the client relationship and the commercial side in Australia.' },
+  ],
+  roles: [
+    {
+      who: 'Australian principal',
+      owns: ['Client relationships and the first conversations', 'Executive workshops on site in Sydney', 'Commercial lead: proposals, pricing, contracts', 'The Australian entity, procurement and vendor onboarding', 'Domain depth in delivery where it fits: credit risk, data, AI governance'],
+    },
+    {
+      who: 'Product · Alex',
+      owns: ['Workflow discovery and the Blueprint', 'Product ownership through the Pilot', 'Regulatory framing: KYC/AML, human review gates', 'Prototypes for stakeholder sign-off'],
+    },
+    {
+      who: 'Architecture · Andriy',
+      owns: ['Target architecture and legacy touchpoints', 'Full-stack build inside the client’s cloud', 'LLM steps, evals, audit logs', 'Handoff into the client’s SDLC'],
+    },
+  ],
+  fit: [
+    'Senior operator in Australian financial services: you have run product, technology, risk or data at a lender or fintech',
+    'Trusted by COOs, CTOs and CROs, and able to open a conversation with them',
+    'Comfortable leading a commercial conversation, not only a technical one',
+    'Wants to build a firm, not take on a contract',
+  ],
+  notFit: [
+    'A sales agent on commission',
+    'A name on the website without a role in the work',
+    'Hourly staff augmentation or reselling offshore capacity',
+  ],
+  economics: {
+    lede: 'One client, following the route on the main page. Prices in AUD, excluding GST.',
+    lines: [
+      { label: 'Blueprint', term: '2 weeks', value: 'A$10,000' },
+      { label: 'Production Pilot', term: '6 weeks, less the Blueprint credit', value: 'from A$30,000' },
+      { label: 'Principal Retainer', term: '3-month minimum', value: 'A$45,000' },
+    ],
+    total: { label: 'First five months with one client', value: 'from A$85,000' },
+    note: 'The Blueprint fee is credited in full against the Pilot, so the Pilot line shows what the client pays on top. With the current team, the retainer runs for two clients at a time, at most.',
+  },
+  first90: [
+    { when: 'Days 1 to 30', text: 'Shape the Australian offer together: positioning, target accounts, the entity and contracting path.' },
+    { when: 'Days 31 to 60', text: 'First conversations with buyers in your network, with Alex and Andriy on the calls.' },
+    { when: 'Days 61 to 90', text: 'First Blueprint signed and delivered, run from Sydney.' },
+  ],
+  terms: 'Equity, the Australian entity and time commitment are discussed in person, not on a web page.',
+};
+
 export const objectives = ['Re-route a workflow', 'AI step in a workflow', 'Legacy modernisation', 'Advisory'];
 export const budgets = ['Under A$15k', 'A$15k to A$40k', 'A$40k to A$80k', 'A$80k+'];

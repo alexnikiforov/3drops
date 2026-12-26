@@ -75,6 +75,7 @@ const lending = cases.find((c) => c.id === 'lending')!;
                 {i === 0 && <span class="tag tag-hi">Open seat</span>}
               </div>
               <h3 class="h3 mt-8 text-[1.5rem]">{r.who}</h3>
+              <p class="meta mt-2 text-accent">{r.sub}</p>
               <ul class="mt-6 flex flex-1 flex-col text-[0.95rem] leading-snug">
                 {r.owns.map((o) => (
                   <li class="flex gap-3 border-t border-line py-3">
@@ -88,14 +89,32 @@ const lending = cases.find((c) => c.id === 'lending')!;
       </div>
     </section>
 
-    <!-- [03] FIT -->
-    <section aria-labelledby="fit-title" class="tone-light section">
+    <!-- [03] WHAT YOU GET -->
+    <section aria-labelledby="gets-title" class="tone-light section">
       <div class="wrap">
-        <SectionHead index="03" label="Who we are looking for" titleId="fit-title">
+        <SectionHead index="03" label="What the partner gets" titleId="gets-title">
+          <Fragment slot="title">Your name opens the door. We do the heavy lifting.</Fragment>
+        </SectionHead>
+        <ol class="mt-16 grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:mt-20 lg:grid-cols-4">
+          {partner.gets.map((g, i) => (
+            <li class="reveal border-t-2 border-accent-2 pt-5">
+              <p class="meta">[{pad(i + 1)}]</p>
+              <h3 class="mt-4 text-[1.25rem] leading-snug font-medium tracking-[-0.01em]">{g.title}</h3>
+              <p class="mt-3 text-[0.95rem] leading-relaxed text-ink-2">{g.text}</p>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
+
+    <!-- [04] FIT -->
+    <section aria-labelledby="fit-title" class="tone-light-2 section">
+      <div class="wrap">
+        <SectionHead index="04" label="Who we are looking for" titleId="fit-title">
           <Fragment slot="title">A partner, not a reseller.</Fragment>
         </SectionHead>
         <div class="mt-16 grid gap-6 lg:mt-20 lg:grid-cols-2 lg:gap-8">
-          <div class="reveal card bg-paper-2 p-6 sm:p-8">
+          <div class="reveal card bg-paper p-6 sm:p-8">
             <p class="eyebrow"><span class="sq" aria-hidden="true">■</span>Fit</p>
             <ul class="mt-6 flex flex-col">
               {partner.fit.map((f) => (
@@ -105,7 +124,7 @@ const lending = cases.find((c) => c.id === 'lending')!;
               ))}
             </ul>
           </div>
-          <div class="reveal card bg-paper-2 p-6 sm:p-8">
+          <div class="reveal card bg-paper p-6 sm:p-8">
             <p class="eyebrow"><span class="sq" aria-hidden="true">■</span>Not what this is</p>
             <ul class="mt-6 flex flex-col">
               {partner.notFit.map((f) => (
@@ -119,10 +138,10 @@ const lending = cases.find((c) => c.id === 'lending')!;
       </div>
     </section>
 
-    <!-- [04] WHAT EXISTS -->
+    <!-- [05] WHAT EXISTS -->
     <section aria-labelledby="assets-title" class="tone-dark section">
       <div class="wrap">
-        <SectionHead index="04" label="What is already in place" titleId="assets-title">
+        <SectionHead index="05" label="What is already in place" titleId="assets-title">
           <Fragment slot="title">You join a working offer, not a slide deck.</Fragment>
         </SectionHead>
         <ul class="mt-16 grid gap-px border border-line bg-line sm:grid-cols-2 lg:mt-20 lg:grid-cols-4">
@@ -151,10 +170,10 @@ const lending = cases.find((c) => c.id === 'lending')!;
       </div>
     </section>
 
-    <!-- [05] ECONOMICS -->
-    <section aria-labelledby="econ-title" class="tone-light-2 section">
+    <!-- [06] ECONOMICS -->
+    <section aria-labelledby="econ-title" class="tone-light section">
       <div class="wrap">
-        <SectionHead index="05" label="Economics" titleId="econ-title">
+        <SectionHead index="06" label="Economics" titleId="econ-title">
           <Fragment slot="title">What one client is worth.</Fragment>
           <p class="lede">{partner.economics.lede}</p>
         </SectionHead>
@@ -181,10 +200,10 @@ const lending = cases.find((c) => c.id === 'lending')!;
       </div>
     </section>
 
-    <!-- [06] FIRST 90 DAYS -->
+    <!-- [07] FIRST 90 DAYS -->
     <section aria-labelledby="ninety-title" class="tone-dark section">
       <div class="wrap">
-        <SectionHead index="06" label="First 90 days" titleId="ninety-title">
+        <SectionHead index="07" label="First 90 days" titleId="ninety-title">
           <Fragment slot="title">From first coffee to first Blueprint.</Fragment>
         </SectionHead>
         <ol class="mt-16 grid gap-px border border-line bg-line lg:mt-20 lg:grid-cols-3">
@@ -208,7 +227,7 @@ const lending = cases.find((c) => c.id === 'lending')!;
     <section aria-labelledby="partners-next" class="tone-light-2">
       <div class="wrap py-20 md:py-28">
         <div class="reveal max-w-[48rem]">
-          <p class="eyebrow"><span class="idx">[07]</span><span class="sq" aria-hidden="true">■</span><span>Next step</span></p>
+          <p class="eyebrow"><span class="idx">[08]</span><span class="sq" aria-hidden="true">■</span><span>Next step</span></p>
           <h2 id="partners-next" class="h2 mt-8 max-w-[18ch]">Let’s talk it through over coffee or a call.</h2>
           <p class="mt-6 max-w-[48ch] text-lg leading-relaxed text-ink-2">{partner.terms}</p>
           <div class="mt-10 flex flex-wrap items-center gap-x-6 gap-y-4">

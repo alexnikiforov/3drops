@@ -334,31 +334,40 @@ export const faq = [
 // Public repo: model and roles only. Terms are discussed in person.
 export const partner = {
   title: 'Sydney-led. Kyiv-built.',
-  lede: 'We are looking for a third principal in Australia: a co-founder who leads our clients in the room, carries the Australian entity and brings their own depth in lending, risk or data.',
+  lede: 'We are looking for a third principal in Australia: the co-founder our clients meet, trust and sign with, backed by principal-level product and architecture on every engagement.',
   why: [
     { title: 'The offer is ready', text: 'A fixed-scope Blueprint and Pilot, prices on the page, a delivery process and a track record built inside an Australian lender.' },
     { title: 'Buyers want someone local', text: 'Australian lenders buy from people they can meet, call in their own hours and contract with under Australian law. From Kyiv alone, that is the first objection on every call.' },
-    { title: 'Delivery is not the gap', text: 'Product and architecture are covered. What is missing is the principal who owns the client relationship and the commercial side in Australia.' },
+    { title: 'You lead, we build', text: 'Your time goes into the client and the judgement calls on risk and AI. Discovery, architecture and the build sit with principals who have shipped inside Australian lenders.' },
   ],
   roles: [
     {
-      who: 'Australian principal',
-      owns: ['Client relationships and the first conversations', 'Executive workshops on site in Sydney', 'Commercial lead: proposals, pricing, contracts', 'The Australian entity, procurement and vendor onboarding', 'Domain depth in delivery where it fits: credit risk, data, AI governance'],
+      who: 'Principal, Australia',
+      sub: 'Client lead · Risk and AI',
+      owns: ['The face of 3drops in Australia: first conversations and executive relationships', 'Commercial lead: proposals, pricing, contracts', 'The Australian entity, procurement and vendor onboarding', 'Senior judgement on credit risk, data and AI governance, where the client needs it'],
     },
     {
-      who: 'Product · Alex',
+      who: 'Alex',
+      sub: 'Product',
       owns: ['Workflow discovery and the Blueprint', 'Product ownership through the Pilot', 'Regulatory framing: KYC/AML, human review gates', 'Prototypes for stakeholder sign-off'],
     },
     {
-      who: 'Architecture · Andriy',
+      who: 'Andriy',
+      sub: 'Architecture',
       owns: ['Target architecture and legacy touchpoints', 'Full-stack build inside the client’s cloud', 'LLM steps, evals, audit logs', 'Handoff into the client’s SDLC'],
     },
+  ],
+  gets: [
+    { title: 'Principals behind every conversation', text: 'Whatever you open, two principals scope and deliver it. No juniors to manage, no bench to keep busy.' },
+    { title: 'A firm, not a contract', text: 'A co-founder’s stake in the business you help build in Australia.' },
+    { title: 'One client at a time', text: 'We take on a single engagement at a time, so the work fits alongside what you already run and never outgrows the team.' },
+    { title: 'Experience that compounds', text: 'Our playbooks, patterns and the lessons from every engagement, shared across the three of us.' },
   ],
   fit: [
     'Senior operator in Australian financial services: you have run product, technology, risk or data at a lender or fintech',
     'Trusted by COOs, CTOs and CROs, and able to open a conversation with them',
     'Comfortable leading a commercial conversation, not only a technical one',
-    'Wants to build a firm, not take on a contract',
+    'Wants a stake in a firm, not a contract',
   ],
   notFit: [
     'A sales agent on commission',
@@ -373,14 +382,14 @@ export const partner = {
       { label: 'Principal Retainer', term: '3-month minimum', value: 'A$45,000' },
     ],
     total: { label: 'First five months with one client', value: 'from A$85,000' },
-    note: 'The Blueprint fee is credited in full against the Pilot, so the Pilot line shows what the client pays on top. With the current team, the retainer runs for two clients at a time, at most.',
+    note: 'The Blueprint fee is credited in full against the Pilot, so the Pilot line shows what the client pays on top. We run one client at a time.',
   },
   first90: [
     { when: 'Days 1 to 30', text: 'Shape the Australian offer together: positioning, target accounts, the entity and contracting path.' },
     { when: 'Days 31 to 60', text: 'First conversations with buyers in your network, with Alex and Andriy on the calls.' },
-    { when: 'Days 61 to 90', text: 'First Blueprint signed and delivered, run from Sydney.' },
+    { when: 'Days 61 to 90', text: 'First Blueprint signed, with you as the client’s senior point of contact.' },
   ],
-  terms: 'Equity, the Australian entity and time commitment are discussed in person, not on a web page.',
+  terms: 'Equity, the Australian entity and how we split the work are discussed in person, not on a web page.',
 };
 
 export const objectives = ['Re-route a workflow', 'AI step in a workflow', 'Legacy modernisation', 'Advisory'];
